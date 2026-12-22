@@ -110,7 +110,7 @@ Viết như đang kể cho một người ngồi đối diện. Câu 8 đến 20
 | Trong xã hội hiện đại ngày nay, nhiều người... | Giờ thì ai cũng bật điều hòa. |
 | Đây là một minh chứng rõ nét cho sự sáng tạo | Không ai dạy. Rét quá thì nghĩ ra thôi. |
 
-- Giữ đúng một vùng miền từ đầu tới cuối: chăn hay mền, bát hay chén, bố hay ba, mình hay tui.
+- Giữ đúng một vùng miền từ đầu tới cuối: chăn hay mền, bát hay chén, bố hay ba, mình hay tui. Bảng từ theo miền nằm ở mục 6 của `khu-vuc.md`.
 - Có lời cũ của kênh thì bắt chước cách xưng hô, độ dài câu, từ cửa miệng.
 - Từ nước ngoài khó đọc thì ghi kèm cách đọc trong ngoặc ở dòng chỉ dẫn.
 

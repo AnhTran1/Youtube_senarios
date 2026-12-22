@@ -1,8 +1,8 @@
 ---
 name: kich-ban-youtube-viral
 description: >-
-  Viết kịch bản YouTube (video dài và Shorts) dễ viral, dễ lên xu hướng, dựa trên số liệu video top view thật ở Việt Nam và nước ngoài. Tìm video đang nổ trong ngách, giải mã vì sao nhiều view, đối chiếu Việt với ngoại để tìm ý tưởng nước ngoài đã nổ mà Việt Nam chưa ai làm, rồi giao tiêu đề, thumbnail và kịch bản quay được ngay. Dùng mỗi khi người dùng muốn viết hoặc sửa kịch bản, hook, tiêu đề, ý tưởng cho YouTube hay Shorts; muốn video viral, trending, triệu view, lên đề xuất; muốn phân tích top view hay kênh đối thủ để làm theo; muốn Việt hóa video nước ngoài; kể cả khi chỉ nói "làm video về...", "content YouTube", "YouTube script", "viral video idea". Không dùng để dựng, cắt ghép video, thiết kế ảnh hay đọc số liệu nội bộ của kênh.
-compatibility: Cần Python 3.8 trở lên để chạy công cụ trong scripts. Tốt nhất khi có trình duyệt hoặc tìm kiếm web.
+  Viết kịch bản YouTube (video dài và Shorts) dễ viral, dễ lên xu hướng, dựa trên số liệu video top view thật ở Việt Nam và nước ngoài. Tìm video đang nổ trong ngách, giải mã vì sao nhiều view, đối chiếu Việt với ngoại để tìm ý tưởng nước ngoài đã nổ mà Việt Nam chưa ai làm, rồi giao tiêu đề, thumbnail và kịch bản quay được ngay. Làm được theo khu vực: một nước (Hàn, Nhật, Mỹ), một nhóm nước (Đông Nam Á) hay một vùng miền Việt Nam. Dùng mỗi khi người dùng muốn viết hoặc sửa kịch bản, hook, tiêu đề, ý tưởng cho YouTube hay Shorts; muốn video viral, trending, triệu view, lên đề xuất; hỏi tuần này ở Việt Nam hay ở nước nào đó đang trend gì, trend này còn kịp làm không; muốn phân tích top view hay kênh đối thủ để làm theo; muốn Việt hóa video nước ngoài; kể cả khi chỉ nói "làm video về...", "content YouTube", "YouTube script", "viral video idea". Không dùng để dựng, cắt ghép video, thiết kế ảnh hay đọc số liệu nội bộ của kênh.
+compatibility: Cần Python 3.8 trở lên để chạy công cụ trong scripts. Tốt nhất khi có công cụ trình duyệt hoặc khóa YouTube API (miễn phí).
 ---
 
 # Kịch bản YouTube dễ viral
@@ -19,35 +19,53 @@ YouTube cho biết hệ thống đề xuất nhìn ba nhóm tín hiệu: ngườ
 
 Cần biết: chủ đề hoặc ngách, video dài hay Shorts, thời lượng, hình thức (lộ mặt, lồng tiếng, vlog), giọng của kênh. Có link kênh hoặc kịch bản cũ thì đọc để bắt chước giọng.
 
-Thiếu gì thì tự chọn mặc định và ghi rõ giả định trong bản giao. Chỉ hỏi khi không biết cả chủ đề lẫn ngách. Mặc định: tiếng Việt, video dài 8 đến 10 phút (từ 8 phút mới bật được quảng cáo giữa video), Shorts 30 đến 45 giây.
+**Khu vực:** người dùng nêu một nước, một nhóm nước hay một vùng miền thì đọc `references/khu-vuc.md` trước khi đi tiếp, và tách hai chuyện: tìm ý ở đâu, ai sẽ xem. "Trend Hàn Quốc" là tìm ý ở Hàn cho người Việt xem, trừ khi họ nói khác.
+
+Thiếu gì thì tự chọn mặc định và ghi rõ giả định trong bản giao. Chỉ hỏi khi không biết cả chủ đề lẫn ngách. Mặc định: tiếng Việt cho người Việt xem, tìm ý ở Việt Nam, Mỹ và một nước gần Việt Nam, video dài 8 đến 10 phút (từ 8 phút mới bật được quảng cáo giữa video), Shorts 30 đến 45 giây.
 
 ### 2. Lấy top view Việt Nam và nước ngoài
 
-Đọc `references/lay-du-lieu.md` và đi theo đường hợp với công cụ đang có. Mặc định chỉ xét video đăng trong 7 ngày gần nhất, vì trend cũ hơn thường đã nguội lúc người dùng quay xong. Người dùng nói khoảng khác thì theo họ. Cần khoảng 10 video trở lên cho Việt Nam và 10 video trở lên cho nước ngoài, mỗi video có link, view, ngày đăng, số đăng ký. Ghi vào CSV rồi chấm điểm:
+Đọc `references/lay-du-lieu.md` rồi chọn nguồn theo thứ đang có: trang kênh mở bằng trình duyệt, khóa YouTube API, YouTube Studio của người dùng, hoặc link và ảnh họ gửi. Trang tìm kiếm của YouTube thì soạn đường dẫn cho người dùng bấm mở, vì YouTube không cho công cụ tự động vào trang đó.
+
+Mặc định chỉ xét video đăng trong 7 ngày gần nhất, vì trend cũ hơn thường đã nguội lúc người dùng quay xong. Người dùng nói khoảng khác thì theo họ.
+
+Đi từ rộng đến hẹp: xem các kênh trong ngách hoặc vài từ khóa rộng để thấy ý, rồi từ khóa sát từng ý để kiểm tra. Cần khoảng 10 video trở lên cho Việt Nam và 10 video trở lên cho nước ngoài (hoặc cho từng khu vực người dùng nêu), mỗi video có link, view, ngày đăng, nên có số đăng ký.
+
+Số liệu đọc từ trang YouTube, từ Studio hay người dùng gửi thì gom vào một file CSV rồi chạy:
 
 ```bash
+python3 scripts/top_video.py trend du-lieu.csv
 python3 scripts/top_video.py tinh du-lieu.csv
 ```
+
+`trend` cho biết từng ý đang lên, bền hay đang nguội, nên đăng trước ngày nào, và cùng một ý thì đang nổ ở nước nào. `tinh` chấm điểm từng video để chọn video mẫu.
+
+Có khóa API thì `python3 scripts/top_video.py tim "VN=..." "KR=..." --ngay 31` liệt kê video của tuần này và ba tuần trước. Quy định của YouTube cấm tạo chỉ số mới từ số liệu API, nên đọc danh sách rồi tự xếp loại theo bảng ở mục 7 của `references/lay-du-lieu.md`, đừng đưa nó vào hai lệnh trên.
 
 Không lấy được số liệu thì nói thẳng và ghi "chưa kiểm chứng" ở chỗ tương ứng. Không bịa view, link hay tên kênh: người dùng sẽ bỏ công quay dựa trên những con số này.
 
 ### 3. Giải mã video mẫu
 
-Chọn 3 đến 5 video mẫu. Ưu tiên kênh nhỏ mà view lớn, vì khi đó view đến từ ý tưởng và cách kể chứ không phải từ fan sẵn có. Loại những video có like và bình luận thấp hẳn so với cả nhóm. Mở từng video và điền bảng giải mã ở mục 8 của `references/lay-du-lieu.md`.
+Chọn 3 đến 5 video mẫu. Ưu tiên kênh nhỏ mà view lớn, vì khi đó view đến từ ý tưởng và cách kể chứ không phải từ fan sẵn có. Loại những video có like và bình luận thấp hẳn so với cả nhóm. Mở từng video và điền bảng giải mã ở mục 9 của `references/lay-du-lieu.md`.
 
 Công thức của ngách là điều lặp lại ở ít nhất ba video thuộc các kênh khác nhau. Điều chỉ thấy ở một video thì ghi là giả thuyết.
 
 ### 4. Đối chiếu Việt với ngoại
 
-Với mỗi dạng đang nổ ở nước ngoài, tìm lại bằng ba cách nói tiếng Việt: câu hỏi trong tiêu đề, cách người Việt hay gọi chuyện đó, và tên đồ vật cụ thể. Tìm một cách rất dễ kết luận sai: cùng ý "mùa đông không có chăn", tìm "100 năm trước người Việt sống thế nào" không thấy ai làm, tìm "mùa rét ngày xưa ổ rơm" thì ra cả chục kênh. Rồi xếp vào bảng:
+Với mỗi dạng đang nổ ở nước ngoài, tìm lại bằng ba cách nói tiếng Việt: câu hỏi trong tiêu đề, cách người Việt hay gọi chuyện đó, và tên đồ vật cụ thể. Lần này tìm không lọc, vì bộ lọc của YouTube hay báo trống dù vẫn có video. Tìm một cách cũng rất dễ kết luận sai: cùng ý "mùa đông không có chăn", tìm "100 năm trước người Việt sống thế nào" không thấy ai làm, tìm "mùa rét ngày xưa ổ rơm" thì ra cả chục kênh.
+
+Có khóa API thì tìm bằng `tim ... --tu 2010-01-01`. Không có thì soạn đường dẫn cho người dùng bấm mở, gom một lần cho các ý sáng nhất. Tìm web giới hạn trong youtube.com chỉ xác nhận được là đã có người làm, không xác nhận được là chưa ai làm. Rồi xếp vào bảng:
 
 | Nước ngoài | Việt Nam | Nên làm |
 |---|---|---|
 | Nhiều kênh cùng nổ | Chưa thấy | Cơ hội tốt nhất, Việt hóa sớm |
+| Nhiều kênh cùng nổ | Gần đây vắng, nhưng mấy năm trước từng có video rất nhiều view | Đáng làm, vì người Việt từng quan tâm. Làm lại y như cũ dễ ế, nên mang góc kể mới của nước ngoài về |
 | Nhiều kênh cùng nổ | Nhiều kênh đã thử, đều ít view | Mở hai ba video xem vì sao. Kênh mới, kể dàn trải, tiêu đề liệt kê: còn khe, nhưng phải đổi góc. Kênh vốn đông mà riêng dạng này ế: bỏ |
 | Nhiều kênh cùng nổ | Đã có kênh Việt nổ | Dạng đã kiểm chứng, cần góc mới |
 | Chưa thấy | Đang nổ | Chuyện riêng của người Việt, đào sâu hơn |
 | Chỉ một kênh lớn nổ | Chưa thấy | Rủi ro, có thể nhờ fan |
+
+Người xem ở nước khác thì cột "Việt Nam" đổi thành nước của họ.
 
 "Chưa thấy trong các tìm kiếm đã làm" khác với "chưa ai làm". Viết đúng mức đó, kèm từ khóa đã tìm và ngày tìm.
 
@@ -58,10 +76,10 @@ Nghĩ năm ý tưởng. Mỗi ý là một dạng đã chứng minh cộng với
 - **Bằng chứng:** dạng này nổ ở mấy kênh khác nhau?
 - **Độ rộng:** người ngoài ngách có quan tâm không? "Vì sao cà phê đắt thế" rộng hơn "phân tích thị trường cà phê".
 - **Tò mò:** nói được câu hỏi trong một câu không, đáp án có bất ngờ không?
-- **Đúng lúc:** lúc người dùng đăng thì trend còn không? Xếp loại tin nóng, đang lên, bền hay đang nguội theo mục 2 của `references/lay-du-lieu.md`. Đang nguội thì 0 điểm. Có mùa, lễ sắp tới thì cộng.
+- **Đúng lúc:** lúc người dùng đăng thì trend còn không? Lấy loại đã xếp ở bước 2: đang lên 2 điểm, bền hoặc chưa rõ 1 điểm, đang nguội 0 điểm. Có mùa, lễ sắp tới thì cộng 1, tối đa vẫn là 2.
 - **Làm được:** người dùng có hình, tư liệu, trải nghiệm để làm không?
 
-Trước khi viết, tìm đúng ý cao điểm nhất thêm một lần bằng tiếng Việt, không lọc gì. Ý dễ nghĩ ra thường đã có cả chục kênh nhỏ làm trong vài tuần gần đây, mỗi video chỉ một hai nghìn view. Gặp cảnh đó thì đổi ý, hoặc đổi hẳn công thức kể.
+Trước khi viết, kiểm tra đúng ý cao điểm nhất thêm một lần bằng tiếng Việt, không lọc gì, theo cách ở bước 4. Ý dễ nghĩ ra thường đã có cả chục kênh nhỏ làm trong vài tuần gần đây, mỗi video chỉ một hai nghìn view. Gặp cảnh đó thì đổi ý, hoặc đổi hẳn công thức kể.
 
 Viết luôn ý còn đứng vững, các ý khác để cuối file kèm lý do bỏ. Chỉ dừng lại hỏi khi người dùng muốn tự chọn.
 
@@ -79,7 +97,7 @@ Trải nghiệm, doanh thu, lời của nhân vật ngoài đời thì chỉ ng�
 
 Đọc `references/ky-thuat-viet.md`, rồi viết theo mẫu file bên dưới. Dàn ý lấy từ những gì vừa giải mã, không lấy từ một khuôn cố định: YouTube không cho kiếm tiền với kênh mà video nào cũng như đúc từ một khuôn. Mỗi kịch bản cần ít nhất một thứ chỉ kênh này có, như một trải nghiệm, một thử nghiệm nhỏ quay ở nhà, số liệu tự gom hay một góc nhìn riêng.
 
-Học khung và nhịp của video mẫu, không chép hay dịch lời của họ.
+Học khung và nhịp của video mẫu, không chép hay dịch lời của họ. Viết cho người xem ở một vùng hay một nước cụ thể thì theo thêm mục 6, 7 của `references/khu-vuc.md`: từ ngữ, món ăn, mùa, đơn vị đo đều đổi theo người xem.
 
 ### 8. Đo và sửa
 
@@ -87,7 +105,7 @@ Học khung và nhịp của video mẫu, không chép hay dịch lời của h�
 python3 scripts/do_kich_ban.py kich-ban.md --muc-tieu 8:00 --ghi-moc
 ```
 
-Công cụ tính thời lượng từng phần, ghi mốc thời gian vào tiêu đề, in ra đúng những gì người xem nghe trong 15 giây đầu, và chỉ ra quãng phẳng, câu dài, văn máy. Shorts thì ghi mục tiêu kiểu `--muc-tieu 0:35`, công cụ tự tính theo nhịp nói nhanh của Shorts. Video kể chuyện dùng thêm `--nguong 150`. Kịch bản tiếng Anh dùng `--ngon-ngu en`. Sửa rồi chạy lại cho tới khi đạt thời lượng. Cảnh báo chỉ là gợi ý, bỏ qua được nếu có lý do.
+Công cụ tính thời lượng từng phần, ghi mốc thời gian vào tiêu đề, in ra đúng những gì người xem nghe trong 15 giây đầu, và chỉ ra quãng phẳng, câu dài, văn máy, tiêu đề quá dài. Shorts thì ghi mục tiêu kiểu `--muc-tieu 0:35`, công cụ tự tính theo nhịp nói nhanh của Shorts. Video kể chuyện dùng thêm `--nguong 150`. Kịch bản tiếng Anh dùng `--ngon-ngu en`. Sửa rồi chạy lại cho tới khi đạt thời lượng. Cảnh báo chỉ là gợi ý, bỏ qua được nếu có lý do.
 
 Sau đó đọc lại từ đầu với tư cách người xem khó tính. Cuối mỗi đoạn tự hỏi: thoát ở đây thì có tiếc gì không? Không tiếc thì đoạn đó cần một câu hỏi treo, hoặc cần cắt.
 
@@ -104,7 +122,7 @@ Lưu file `kich-ban-<ten-ngan>.md` ở chỗ người dùng mở được. Trong
 Ba đến năm dòng: ý tưởng, bằng chứng mạnh nhất, trend thuộc loại nào và nên đăng trước ngày nào, khoảng trống Việt với ngoại, giả định đã đặt.
 
 ## Bằng chứng top view
-| Video | Kênh (đăng ký) | View, tuổi | View/ngày | Học được gì |
+| Video | Kênh (đăng ký) | View | Ngày đăng | Học được gì |
 |---|---|---|---|---|
 Kèm vài dòng đối chiếu Việt với ngoại, từ khóa đã tìm, ngày lấy số liệu.
 
@@ -137,7 +155,18 @@ Trong phần Kịch bản, công cụ đo hiểu các quy ước sau:
 
 ## Khi người dùng chỉ cần một phần
 
-Chỉ cần tiêu đề, hook, danh sách ý tưởng hay phân tích đối thủ thì làm đúng phần đó, vẫn dựa trên số liệu ở bước 2 và 3. Sửa kịch bản có sẵn thì đo trước bằng `do_kich_ban.py`, sửa 30 giây đầu và các quãng phẳng trước, giữ giọng của họ.
+**"Tuần này đang trend gì?", "nên làm video gì?"** Làm bước 2 và 4, thêm các nguồn đón trend sớm ở mục 3 của `references/lay-du-lieu.md`, chưa viết kịch bản. Giao bảng 5 đến 10 ý ngay trong khung chat, ý nên làm nhất ở trên cùng:
+
+| Ý tưởng | Bằng chứng (link, view, tuổi) | Loại, hạn đăng | Việt Nam đã có chưa | Tiêu đề gợi ý |
+|---|---|---|---|---|
+
+Hỏi theo khu vực ("tuần này ở Hàn Quốc đang trend gì?") thì làm y như vậy với khu vực đó, thêm cột **Nổ ở đâu** và nghĩa tiếng Việt của tiêu đề gốc. Ý đang nguội thì không đưa vào bảng, chỉ nhắc tên ở dưới để người dùng khỏi mất công. Cuối cùng mời họ chọn một ý để viết kịch bản.
+
+**"Trend này còn kịp làm không?"** Xem đúng từ khóa đó trong tuần này và ba tuần trước, xếp loại, rồi trả lời loại, hạn đăng và bằng chứng.
+
+**Theo dõi một nhóm kênh:** mở trang từng kênh, chạy đoạn C của `scripts/doc_trang.js`, báo video nào đang vượt mức thường ngày mấy lần và học được gì.
+
+Chỉ cần tiêu đề, hook hay phân tích đối thủ thì làm đúng phần đó, vẫn dựa trên số liệu ở bước 2 và 3. Sửa kịch bản có sẵn thì đo trước bằng `do_kich_ban.py`, sửa 30 giây đầu và các quãng phẳng trước, giữ giọng của họ.
 
 ## Giữ kênh an toàn
 

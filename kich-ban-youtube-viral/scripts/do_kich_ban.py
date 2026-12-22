@@ -25,6 +25,7 @@ TOC_DO = {"vi": 220, "en": 150}
 # Tiếng Anh mới đo một Short (239 từ/phút) nên đặt thấp hơn cho dễ đọc.
 TOC_DO_SHORTS = {"vi": 265, "en": 200}
 SHORTS_TOI_DA = 180  # giây
+VIET_LIEN = {"ja", "zh", "th", "lo", "km", "my"}  # các tiếng viết liền không có dấu cách, đếm từ sẽ ra số vô nghĩa
 
 # Quãng dài nhất chấp nhận được giữa hai lần đặt câu hỏi hoặc đổi hướng, tính bằng giây.
 # Đo ở video giải thích top view tháng 12/2026: thường khoảng 20 giây, 90% dưới 60 giây.
@@ -125,6 +126,18 @@ def doc_kich_ban(dong):
     return [p for p in cac_phan if p["loi"] or p["khong_loi"]]
 
 
+def doc_tieu_de(dong):
+    """Các tiêu đề ở cột đầu của bảng trong phần '## Tiêu đề ...'."""
+    dau = next((i for i, d in enumerate(dong) if re.match(r"##\s.*tiêu đề", d, re.I)), len(dong))
+    cot_dau = []
+    for d in dong[dau + 1:]:
+        if d.startswith("#"):
+            break
+        if d.strip().startswith("|"):
+            cot_dau.append(re.sub(r"[*_`]", "", d.strip()[1:].split("|")[0]).strip())
+    return [t for t in cot_dau[1:] if t.strip("-: ")]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file")
@@ -137,6 +150,9 @@ def main():
     p.add_argument("--ghi-moc", action="store_true", help="ghi mốc thời gian đã tính vào tiêu đề từng phần trong file")
     p.add_argument("--loi-doc", help="xuất riêng lời đọc ra file, để đọc thu âm hoặc dùng giọng máy")
     ts = p.parse_args()
+    ts.ngon_ngu = re.split(r"[-_]", ts.ngon_ngu.lower())[0]
+    if ts.ngon_ngu in VIET_LIEN:
+        sys.exit("Tiếng này viết liền không có dấu cách nên không đếm được số từ. Đọc to cả bài rồi bấm giờ.")
 
     with open(ts.file, encoding="utf-8-sig") as f:
         dong = unicodedata.normalize("NFC", f.read()).splitlines()
@@ -168,6 +184,8 @@ def main():
     tong_tieng = sum(n for _, n, _ in cau_theo_gio)
     print(f"\nTổng: {tong_tieng} {don_vi}, khoảng {dong_ho(luc)} ở tốc độ {toc_do} {don_vi}/phút"
           f"{' (nhịp Shorts)' if la_shorts and not ts.toc_do else ''}.")
+    if ts.ngon_ngu not in TOC_DO and not ts.toc_do:
+        print("Tốc độ này mượn của tiếng Anh. Đọc to một đoạn, bấm giờ, rồi chạy lại với --toc-do là số từ đọc được mỗi phút.")
 
     if ts.muc_tieu:
         lech = (luc - giay_cua(ts.muc_tieu)) * toc_do / 60
@@ -176,11 +194,19 @@ def main():
         else:
             print(f"Lệch mục tiêu {ts.muc_tieu}: cần {'cắt' if lech > 0 else 'thêm'} khoảng {abs(lech):.0f} {don_vi}.")
 
+    if tieu_de := doc_tieu_de(dong):
+        print(f"Tiêu đề dài {', '.join(str(len(t)) for t in tieu_de)} ký tự.")
+
     # Những gì nên đọc lại
     moc_hook = 3 if la_shorts else 15
     hook = " ".join(c for g, _, c in cau_theo_gio if g < moc_hook)
     print(f"\nNgười xem nghe trong {moc_hook} giây đầu:\n  {hook}\n\nNên đọc lại (gợi ý, không phải luật):")
     ghi_chu = []
+    for t in tieu_de:
+        if len(t) > 100:
+            ghi_chu.append(f"Tiêu đề “{t[:40]}…” dài {len(t)} ký tự, YouTube chỉ nhận tối đa 100.")
+        elif len(t) > 70:
+            ghi_chu.append(f"Tiêu đề “{t[:40]}…” dài {len(t)} ký tự, điện thoại có thể cắt phần sau. Xem cụm gây tò mò đã nằm ở nửa đầu chưa.")
     if m := CHAO_HOI.search(" ".join(c for g, _, c in cau_theo_gio if g < 30)):
         ghi_chu.append(f"Có lời chào hoặc giới thiệu trong 30 giây đầu: “{m[0]}”.")
     nguong = ts.nguong or (NGUONG_SHORTS if la_shorts else NGUONG_DAI)
@@ -223,8 +249,10 @@ def main():
         print(f"\nĐã ghi mốc thời gian vào {ts.file}")
     if ts.loi_doc:
         with open(ts.loi_doc, "w", encoding="utf-8") as f:
-            f.write("\n\n".join("\n".join(x["loi"]) for x in cac_phan if x["loi"]) + "\n")
-        print(f"\nĐã xuất lời đọc ra {ts.loi_doc}")
+            # Bỏ chỗ [ĐIỀN], nếu không giọng máy sẽ đọc to cả câu hướng dẫn trong đó.
+            loi = ([re.sub(r"\s*\[ĐIỀN[^\]]*\]", "", d, flags=re.I).strip() for d in x["loi"]] for x in cac_phan)
+            f.write("\n\n".join("\n".join(filter(None, d)) for d in loi if any(d)) + "\n")
+        print(f"\nĐã xuất lời đọc ra {ts.loi_doc}" + (f". File này chưa có {so_dien} đoạn [ĐIỀN]: điền vào kịch bản rồi xuất lại." if so_dien else ""))
 
 
 if __name__ == "__main__":

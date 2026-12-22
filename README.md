@@ -1,6 +1,6 @@
 # Skill viết kịch bản YouTube dựa trên video top view
 
-Skill dành cho Claude. Bạn đưa chủ đề, Claude tìm các video đang lên trong 7 ngày gần nhất ở Việt Nam và nước ngoài, phân tích vì sao chúng nổ, rồi viết kịch bản video dài hoặc Shorts để bạn quay.
+Skill dành cho Claude. Bạn đưa chủ đề, Claude tìm các video đang lên trong 7 ngày gần nhất ở Việt Nam và nước ngoài, hoặc ở đúng khu vực bạn chọn, phân tích vì sao chúng nổ, rồi viết kịch bản video dài hoặc Shorts để bạn quay.
 
 Skill giúp tăng cơ hội, không bảo đảm video sẽ viral.
 
@@ -9,7 +9,7 @@ Skill giúp tăng cơ hội, không bảo đảm video sẽ viral.
 Một file kịch bản gồm:
 
 - Lý do chọn ý tưởng, kèm bảng video top view có link và số view
-- Trend còn kịp làm không và nên đăng trước ngày nào
+- Trend đang lên, bền hay đang nguội, và nên đăng trước ngày nào
 - Tiêu đề và thumbnail: 3 phương án cho video dài; Shorts thì chọn 1 tiêu đề và khung hình đầu
 - Lời đọc, gợi ý hình ảnh, mốc thời gian từng phần
 - Bình luận ghim, mô tả, nguồn của các số liệu
@@ -31,6 +31,12 @@ mkdir -p ~/.claude/skills && cp -R Youtube_senarios/kich-ban-youtube-viral ~/.cl
 
 Mở phiên Claude Code mới để dùng.
 
+**Cập nhật lên bản mới:** đứng ở nơi chứa thư mục `Youtube_senarios` rồi chạy lệnh dưới. Lệnh này xóa bản skill cũ trên máy, bạn đã tự sửa gì trong đó thì sao lưu trước.
+
+```bash
+git -C Youtube_senarios pull && rm -rf ~/.claude/skills/kich-ban-youtube-viral && cp -R Youtube_senarios/kich-ban-youtube-viral ~/.claude/skills/
+```
+
 ### Claude trên web hoặc máy tính
 
 1. Bấm **Code → Download ZIP** ở đầu trang này rồi giải nén.
@@ -45,12 +51,23 @@ Cứ nhắn bình thường, Claude sẽ tự dùng skill. Trong Claude Code có
 |---|---|
 | Kịch bản video dài | Viết kịch bản YouTube 8 phút về đời sống người Việt ngày xưa, kênh lồng tiếng, giọng kể chậm |
 | Kịch bản Shorts | Viết kịch bản Shorts 35 giây về mẹo nhà bếp dịp Tết |
-| Trend trong tuần | Tuần này video nào đang lên về nấu ăn, Việt Nam và nước ngoài? |
+| Trend trong tuần | Tuần này how to, mẹo vặt đang trend gì, Việt Nam và nước ngoài? |
+| Trend ở một nước | Tuần này ở Hàn Quốc đang trend gì về nấu ăn, dọn nhà? |
+| Trend một nhóm nước | Đông Nam Á tuần này có dạng Shorts nào nổ mà Việt Nam chưa làm? |
+| Viết cho một vùng miền | Viết kịch bản 8 phút về món Tết miền Tây, dùng từ miền Tây |
+| Kiểm tra một trend | Muối dưa cải 1 ngày còn kịp làm không? |
 | Ý tưởng | Tìm 5 ý tưởng đang nổ ở nước ngoài mà Việt Nam ít người làm, ngách nuôi mèo |
+| Theo dõi đối thủ | Tuần này 5 kênh này có video nào vượt trội: (dán link kênh) |
 | Tiêu đề | Viết 3 tiêu đề và thumbnail cho video về cà phê vỉa hè |
 | Sửa kịch bản | Sửa 30 giây đầu của kịch bản này cho cuốn hơn: (dán kịch bản) |
 
 Kết quả sát hơn nếu bạn cho biết thêm: chủ đề, video dài hay Shorts, thời lượng, lộ mặt hay lồng tiếng, và link kênh của bạn. Không ghi gì thêm thì mặc định là video dài 8 đến 10 phút, xét video đăng trong 7 ngày. Muốn khoảng khác thì nói thẳng, ví dụ "hôm nay" hoặc "30 ngày".
+
+### Khi bạn chọn khu vực
+
+- Nói "trend Hàn Quốc" thì Claude tìm ý ở Hàn rồi viết tiếng Việt cho người Việt xem. Muốn viết cho người ở nước khác xem thì nói rõ, ví dụ "viết tiếng Anh cho người Mỹ xem".
+- Nêu vùng miền Việt Nam thì Claude tìm các kênh của vùng đó, dùng đúng từ địa phương, món ăn và mùa ở đó.
+- YouTube không công khai view đến từ nước nào. Claude dựa vào tiếng nói trong video và nước mà kênh tự khai, nên kết quả là "video tiếng Hàn đang nổ", không phải "người Hàn đang xem gì".
 
 ### Trước khi quay
 
@@ -60,21 +77,74 @@ Kết quả sát hơn nếu bạn cho biết thêm: chủ đề, video dài hay 
 
 ## Lấy số liệu từ đâu
 
-Claude cần trình duyệt hoặc tìm kiếm web để xem YouTube. Tìm kiếm web thường cho số view cũ, nên trình duyệt tốt hơn. Nếu không có cả hai, bạn gửi 5 đến 10 link hoặc ảnh chụp màn hình.
+Có một trong các nguồn sau là đủ, có nhiều thì càng chắc:
 
-**Khóa YouTube API (không bắt buộc)** giúp lấy số liệu nhanh hơn:
+| Nguồn | Hợp khi | Bạn cần làm |
+|---|---|---|
+| **Trang kênh YouTube** | Xem nhanh một ngách, một nước, một vùng | Dùng Claude có trình duyệt, như ứng dụng trên máy tính hoặc Claude in Chrome. Claude tìm các kênh rồi mở từng trang xem video nào vượt mức thường ngày. Cần tới trang tìm kiếm thì Claude gửi đường dẫn để bạn bấm mở |
+| **Khóa YouTube API** | Xem trend đều đặn, nhiều nước | Lấy khóa miễn phí một lần, theo các bước bên dưới |
+| **YouTube Studio** | Bạn có kênh | Mở [mục Nghiên cứu](https://support.google.com/youtube/answer/17232321?hl=vi) trên máy tính, lọc theo Ngày tải lên và Điểm đột phá, gửi ảnh chụp cho Claude |
 
-1. Vào [Google Cloud Console](https://console.cloud.google.com/), tạo dự án và bật **YouTube Data API v3**.
-2. Tạo API key, giới hạn khóa chỉ dùng cho API này.
-3. Đặt khóa vào biến môi trường `YOUTUBE_API_KEY`.
+Không có nguồn nào thì gửi Claude 5 đến 10 link video.
 
-Đừng dán khóa vào khung chat hay đưa lên GitHub. Phần này mới được thử với dữ liệu giả lập, chưa thử với khóa thật.
+YouTube có vài giới hạn mà skill phải theo. Trang tìm kiếm [không cho công cụ tự động vào](https://www.youtube.com/robots.txt) nên để bạn tự bấm mở. Trang kênh thì Claude chỉ mở từng trang khi cần, không quét hàng loạt. Số liệu lấy qua API chỉ được [xem nguyên số và giữ tối đa 30 ngày](https://developers.google.com/youtube/terms/developer-policies), nên công cụ không chấm điểm chúng. Xem trend đều đặn thì nên lấy khóa API, vì đó là đường chính thức.
+
+**Lấy khóa YouTube API:**
+
+1. [Tạo dự án](https://console.cloud.google.com/projectcreate) trên Google Cloud, đặt tên gì cũng được.
+2. Mở [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com), kiểm tra đang chọn đúng dự án rồi bấm **Enable** (Bật).
+3. Vào [Credentials](https://console.cloud.google.com/apis/credentials) (Thông tin xác thực), bấm **Create credentials** → **API key**. Ở phần giới hạn API, chọn YouTube Data API v3 rồi bấm **Create**.
+4. Trong thư mục `kich-ban-youtube-viral`, chạy lệnh dưới rồi dán khóa vào. Khóa được kiểm tra và lưu trên máy bạn.
+
+```bash
+python3 scripts/top_video.py khoa
+```
+
+Đừng dán khóa vào khung chat hay đưa lên GitHub. Miễn phí 100 lượt tìm mỗi ngày: tìm trong tuần tốn 2 lượt mỗi từ khóa, xem thêm ba tuần trước tốn 4 lượt, Shorts tốn một nửa. Phần API mới được thử với dữ liệu giả lập, chưa thử với khóa thật.
 
 ## Tự chạy công cụ
 
 Claude tự chạy các công cụ này, bạn chỉ cần khi muốn dùng riêng. Yêu cầu Python 3.8 trở lên, không phải cài thêm thư viện. Chạy các lệnh sau trong thư mục `kich-ban-youtube-viral`.
 
-**Đo thời lượng kịch bản**, tìm chỗ dễ mất người xem:
+### Tìm trend
+
+Có khóa API thì liệt kê video theo từ khóa và nước. Lệnh đầu tìm trong 7 ngày, lệnh sau xem thêm ba tuần trước đó để biết trend còn nóng không:
+
+```bash
+python3 scripts/top_video.py tim "VN=mẹo nhà bếp" "Hàn Quốc=살림 꿀팁"
+```
+
+```bash
+python3 scripts/top_video.py tim "VN=muối dưa cải" "KR=김치 담그는 법" --ngay 31
+```
+
+| Thêm vào lệnh | Để làm gì |
+|---|---|
+| `--loai shorts` | Tìm Shorts, mặc định là video dài |
+| `--ngay 1` | Đổi số ngày |
+| `--tu 2026-01-10 --den 2026-02-25` | Xem cùng mùa năm ngoái có gì nổ |
+| `--dung-nuoc` | Bỏ kênh khai ở nước khác, hợp với từ khóa tiếng Anh |
+
+Số liệu bạn tự ghi từ trang YouTube hay YouTube Studio thì lưu vào file CSV. `trend` cho biết từng ý đang lên, bền hay đang nguội, `tinh` chấm điểm từng video:
+
+```bash
+python3 scripts/top_video.py trend du-lieu.csv
+```
+
+```bash
+python3 scripts/top_video.py tinh du-lieu.csv
+```
+
+```csv
+tu_khoa,thi_truong,tieu_de,kenh,view,sub,ngay_dang,url
+muối dưa cải,VN,"Tiêu đề video",Tên kênh,1.2M,8.58K,3 ngày trước,https://www.youtube.com/watch?v=...
+```
+
+Cần ít nhất 5 video trên 10 nghìn view cho mỗi nước thì `tinh` mới chấm điểm.
+
+### Đo thời lượng kịch bản
+
+Tìm luôn chỗ dễ mất người xem, câu dài và tiêu đề quá dài:
 
 ```bash
 python3 scripts/do_kich_ban.py kich-ban.md --muc-tieu 8:00
@@ -101,27 +171,6 @@ Cắt bánh chưng bằng dao. Dính.
 [ĐIỀN 10s: kể lần bạn cắt bánh bị dính]
 ```
 
-**Chấm điểm video top view** từ file CSV tự ghi:
-
-```bash
-python3 scripts/top_video.py tinh du-lieu.csv
-```
-
-```csv
-thi_truong,tieu_de,kenh,view,sub,ngay_dang,url
-VN,"Tiêu đề video",Tên kênh,1.2M,8.58K,3 tuần trước,https://www.youtube.com/watch?v=...
-```
-
-Cần ít nhất 5 video trên 10 nghìn view cho mỗi nước thì công cụ mới chấm điểm.
-
-**Quét video đang lên trong tuần** (không cần khóa API): mở YouTube bằng giao diện tiếng Anh, sửa từ khóa ở đầu file [quet_youtube.js](kich-ban-youtube-viral/scripts/quet_youtube.js) rồi chạy trong trang. Kết quả là CSV để chấm điểm bằng lệnh ở trên.
-
-**Tự tìm video top view** (cần khóa API):
-
-```bash
-python3 scripts/top_video.py tim "VN=mẹo nhà bếp" "US=kitchen hacks" --ngay 7 --loai shorts --ra du-lieu.csv
-```
-
 ## Trong repo có gì
 
 | File | Nội dung |
@@ -129,8 +178,9 @@ python3 scripts/top_video.py tim "VN=mẹo nhà bếp" "US=kitchen hacks" --ngay
 | [SKILL.md](kich-ban-youtube-viral/SKILL.md) | Quy trình Claude làm theo |
 | [ky-thuat-viet.md](kich-ban-youtube-viral/references/ky-thuat-viet.md) | Cách viết mở đầu, giữ nhịp, công thức Shorts |
 | [lay-du-lieu.md](kich-ban-youtube-viral/references/lay-du-lieu.md) | Cách lấy và đọc số liệu top view |
+| [khu-vuc.md](kich-ban-youtube-viral/references/khu-vuc.md) | Làm theo nước, nhóm nước, vùng miền Việt Nam |
+| [top_video.py](kich-ban-youtube-viral/scripts/top_video.py) | Liệt kê video theo nước, xếp loại trend, chấm điểm |
+| [doc_trang.js](kich-ban-youtube-viral/scripts/doc_trang.js) | Đọc số liệu trên trang YouTube đang mở |
 | [do_kich_ban.py](kich-ban-youtube-viral/scripts/do_kich_ban.py) | Đo thời lượng, soát kịch bản |
-| [quet_youtube.js](kich-ban-youtube-viral/scripts/quet_youtube.js) | Quét video đang lên ngay trên trang YouTube |
-| [top_video.py](kich-ban-youtube-viral/scripts/top_video.py) | Tìm và chấm điểm video |
 
 Số liệu và quy định YouTube trong skill được kiểm tra tháng 12/2026 và có thể thay đổi.

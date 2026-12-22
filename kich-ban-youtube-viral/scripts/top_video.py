@@ -6,7 +6,7 @@
 
 Ví dụ:
   python3 top_video.py tinh du-lieu.csv
-  python3 top_video.py tim "VN=mùa đông ngày xưa" "US=winter 100 years ago" --ngay 30 --ra du-lieu.csv
+  python3 top_video.py tim "VN=mùa đông ngày xưa" "US=winter 100 years ago" --ngay 7 --ra du-lieu.csv
 
 Chỉ dùng thư viện chuẩn, Python 3.8 trở lên.
 """
@@ -344,7 +344,7 @@ def main():
     a.add_argument("file")
     b = lenh.add_parser("tim", help="tìm qua YouTube Data API")
     b.add_argument("tu_khoa", nargs="+", help='dạng "VN=từ khóa" hoặc "US=keyword"; không ghi mã nước thì hiểu là VN')
-    b.add_argument("--ngay", type=int, default=30, help="chỉ lấy video đăng trong N ngày gần đây (mặc định 30)")
+    b.add_argument("--ngay", type=int, default=7, help="chỉ lấy video đăng trong N ngày gần đây (mặc định 7)")
     b.add_argument("--loai", choices=["dai", "shorts", "tatca"], default="dai")
     b.add_argument("--so-kenh", type=int, default=12, help="số video đầu bảng mỗi thị trường cần tra mức view thường ngày của kênh")
     b.add_argument("--ra", help="lưu dữ liệu ra file CSV")

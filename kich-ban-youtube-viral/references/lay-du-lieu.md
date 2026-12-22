@@ -26,11 +26,26 @@ Khóa API giúp nhanh hơn nhưng không bắt buộc. Đừng dừng công vi�
 - **Từ khóa:** 2 đến 3 cụm cho mỗi thị trường. Trộn cụm chỉ ngách ("lịch sử việt nam") với cụm chỉ dạng video ("vì sao", "thử thách 24h", "100 năm trước"). Cụm chỉ dạng thường lộ ra công thức đang nổ, cụm chỉ ngách cho biết đối thủ. Khi kiểm tra ở Việt Nam đã ai làm chưa, tìm thêm tên đồ vật cụ thể ("ổ rơm", "đắp chiếu").
 - **Nước ngoài:** tìm bằng từ người bản xứ dùng, đừng dịch từng chữ. "Mẹo tiết kiệm lương 10 triệu" thành "how to save money low income", không phải "tips saving salary 10 million".
 - **Chọn nước nào:** luôn có Mỹ (US), thêm một nước gần Việt Nam về khí hậu, món ăn hay nếp sống: Ấn Độ, Thái Lan, Indonesia, Hàn Quốc, Nhật Bản, Đài Loan. Ý tưởng từ các nước này thường Việt hóa dễ hơn ý tưởng Mỹ.
-- **Khoảng thời gian:** 30 ngày để bắt thứ đang lên. Nếu dưới 10 video có trên 50 nghìn view thì nới ra 12 tháng. Lấy thêm 12 tháng khi cần chủ đề sống lâu.
+- **Khoảng thời gian:** bắt đầu từ 7 ngày. Người dùng còn phải quay và dựng, video đã nổ từ ba bốn tuần trước thì lúc họ đăng thường đã nguội. Cần bám tin nóng thì xem thêm 1 ngày. Tuần đó có dưới 5 video trên 10 nghìn view thì đổi từ khóa trước, vẫn ít mới nới ra 30 ngày và nói rõ là đã nới. Video 12 tháng chỉ dùng để học cách kể.
+
+**Trend này còn kịp làm không?** Với mỗi ý sáng giá, quét lại cùng từ khóa với 30 ngày rồi so với 7 ngày:
+
+| Thấy gì | Loại | Nên làm |
+|---|---|---|
+| Gắn với một tin, một người, một sự kiện | Tin nóng | Đăng được trong 1 đến 2 ngày thì làm, không thì bỏ |
+| Tuần này từ 2 kênh trở lên cùng nổ, trước đó chưa thấy | Đang lên | Tốt nhất. Shorts đăng trong 2 đến 3 ngày, video dài trong 1 tuần |
+| Nổ rải rác suốt 30 ngày và tuần này vẫn có video mới nổ | Bền | Cứ làm kỹ, cần góc riêng |
+| Nổ cách đây 2 đến 4 tuần, video tuần này đều yếu | Đang nguội | Bỏ, hoặc chỉ mượn cách kể cho chủ đề khác |
+
+Đây là phán đoán từ số liệu lúc quét, không phải dự báo chắc chắn. Ghi loại và hạn nên đăng vào bản giao.
 
 ## 3. Đường A: trình duyệt
 
-Mở `https://www.youtube.com/results?search_query=TỪ+KHÓA&sp=MÃ`. Các mã dưới đây đã thử chạy ngày 22/12/2026:
+**Nhanh nhất:** công cụ trình duyệt chạy được JavaScript thì mở `https://www.youtube.com`, sửa bốn dòng cài đặt đầu file `scripts/quet_youtube.js` (từ khóa từng nước, video dài hay Shorts, số ngày, số video) rồi chạy cả file trong trang. Khoảng 10 giây sau có CSV đủ view, số đăng ký, like, ngày đăng và mức view thường ngày của kênh. Tối đa 4 từ khóa mỗi lần để khỏi quá giờ. `tim_thay` ghi số video của từng từ khóa, từ nào ra 0 thì đổi cách nói. Lưu phần `csv` ra file rồi làm tiếp mục 6.
+
+Kết quả theo từ khóa có thể lẫn video nước khác (tìm "kitchen hacks" ra cả tiếng Nga, tiếng Hindi). Xem tiêu đề rồi sửa cột `thi_truong` hoặc bỏ dòng đó.
+
+**Làm tay** khi không chạy được đoạn mã: mở `https://www.youtube.com/results?search_query=TỪ+KHÓA&sp=MÃ`. Các mã dưới đây đã thử chạy ngày 22/12/2026:
 
 | Muốn lấy | `sp` |
 |---|---|
@@ -38,6 +53,8 @@ Mở `https://www.youtube.com/results?search_query=TỪ+KHÓA&sp=MÃ`. Các mã 
 | Video, tháng này, nhiều người xem | `CAMSBAgEEAE%3D` |
 | Video, năm nay, nhiều người xem | `CAMSBAgFEAE%3D` |
 | Video, mọi thời gian, nhiều người xem | `CAMSAhAB` |
+| Video, hôm nay, nhiều người xem | `CAMSBAgCEAE%3D` |
+| Shorts, tuần này | `EgQIAxAJ` |
 | Shorts, tháng này | `EgQIBBAJ` |
 | Shorts, năm nay | `EgQIBRAJ` |
 
@@ -46,22 +63,10 @@ YouTube có thể đổi mã. Nếu trang không lọc đúng, bấm nút Filter
 Những điều dễ vấp:
 - Danh sách tải chậm vài giây. Thấy trống thì chờ rồi đọc lại, đừng kết luận là không có video.
 - "Popularity" không xếp đúng theo số view. Ghi hết trang đầu rồi để công cụ xếp.
-- **Tìm Shorts nhiều view thì vào trang hashtag:** `https://www.youtube.com/hashtag/TÊN/shorts`, viết liền không dấu. Trang tìm kiếm lọc Shorts không kèm được "Popularity" và chủ yếu trả về video vừa đăng, rất ít view. Đã thử ngày 22/12/2026: `lichsuvietnam` ra nhiều Shorts từ 2 đến 6,5 triệu view, `historyfacts` ra tới 16 triệu. Trang chỉ hiện số view, còn tiêu đề nằm trong mã nguồn. Chạy đoạn này trong trang để lấy cả hai, đã xếp theo view (giao diện YouTube đang là tiếng Anh):
-
-```js
-(() => {
-  const mau = /"accessibilityText":"((?:[^"\\]|\\.)*?), ([\d.,]+)(?: (thousand|million))? views? - play Short"[\s\S]{0,900}?"videoId":"([\w-]{11})"/g;
-  const ds = [...document.documentElement.innerHTML.matchAll(mau)]
-    .map(m => [Math.round(parseFloat(m[2].replace(/,/g, "")) * ({ thousand: 1e3, million: 1e6 }[m[3]] || 1)), m[4], m[1]])
-    .sort((a, b) => b[0] - a[0]);
-  return { so_video: ds.length, view_giua: ds[ds.length >> 1]?.[0], dau_bang: ds.slice(0, 15) };
-})()
-```
-
-  Tab Shorts của một kênh (`/@TÊN/shorts`) đọc được y như vậy: ghi `view_giua` vào cột `view_thuong_kenh`, và xem kênh đó nổ ở những đề tài nào. Sau đó mở vài Short đứng đầu để lấy ngày đăng, bỏ những cái quá cũ.
+- **Shorts:** từ khóa quá ngắn ("vì sao", "kitchen hacks") kèm lọc thời gian thì ra trang trống, từ khóa cụ thể 3 đến 5 chữ thì ra đủ. Trang hashtag (`https://www.youtube.com/hashtag/TÊN/shorts`, viết liền không dấu) có nhiều Shorts nổ nhưng trộn cả video từ mấy năm trước, nên phải xem ngày đăng từng cái. Công cụ quét ở trên đã lo cả hai việc này.
 - YouTube tự dịch một số tiêu đề sang ngôn ngữ giao diện. Mở video để lấy tiêu đề gốc trước khi phân tích cách đặt tiêu đề.
 - Trang tìm kiếm không có số đăng ký và like. Mở trang của 8 đến 10 video đứng đầu mỗi thị trường để ghi thêm hai số đó, ngày đăng chính xác và số bình luận.
-- Với 2 đến 3 ứng viên sáng giá nhất, mở tab Videos của kênh, lấy mức view ở giữa của khoảng 10 video gần đây rồi ghi vào cột `view_thuong_kenh`. Shorts thì dùng đoạn mã ở trên.
+- Với 2 đến 3 ứng viên sáng giá nhất, mở tab Videos của kênh, lấy mức view ở giữa của khoảng 10 video gần đây rồi ghi vào cột `view_thuong_kenh`.
 - Bản chép lời: bấm "...more" dưới video rồi "Show transcript" (Hiện bản chép lời). Shorts không có nút này: bấm dấu ba chấm, bật Captions (Phụ đề) rồi xem hết một lượt và ghi lại. Video tiếng nước ngoài thì chọn dịch tự động sang tiếng Việt hoặc tiếng Anh, và nhớ đổi lại phụ đề gốc trước khi đếm tốc độ nói.
 
 Chỉ đọc trang. Không đăng nhập, không like, không bình luận hộ người dùng.
@@ -69,7 +74,7 @@ Chỉ đọc trang. Không đăng nhập, không like, không bình luận hộ 
 ## 4. Đường B: YouTube Data API
 
 ```bash
-python3 scripts/top_video.py tim "VN=mùa đông ngày xưa" "US=winter 100 years ago" "IN=100 साल पहले" --ngay 30 --loai dai --ra du-lieu.csv
+python3 scripts/top_video.py tim "VN=mùa đông ngày xưa" "US=winter 100 years ago" "IN=100 साल पहले" --ngay 7 --loai dai --ra du-lieu.csv
 ```
 
 - `--loai dai` bỏ video từ 3 phút trở xuống, `--loai shorts` chỉ lấy video từ 3 phút trở xuống.

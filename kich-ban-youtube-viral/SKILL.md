@@ -2,7 +2,7 @@
 name: kich-ban-youtube-viral
 description: >-
   Viết kịch bản YouTube (video dài và Shorts) dễ viral, dễ lên xu hướng, dựa trên số liệu video top view thật ở Việt Nam và nước ngoài. Tìm video đang nổ trong ngách, giải mã vì sao nhiều view, đối chiếu Việt với ngoại để tìm ý tưởng nước ngoài đã nổ mà Việt Nam chưa ai làm, rồi giao tiêu đề, thumbnail và kịch bản quay được ngay. Dùng mỗi khi người dùng muốn viết hoặc sửa kịch bản, hook, tiêu đề, ý tưởng cho YouTube hay Shorts; muốn video viral, trending, triệu view, lên đề xuất; muốn phân tích top view hay kênh đối thủ để làm theo; muốn Việt hóa video nước ngoài; kể cả khi chỉ nói "làm video về...", "content YouTube", "YouTube script", "viral video idea". Không dùng để dựng, cắt ghép video, thiết kế ảnh hay đọc số liệu nội bộ của kênh.
-compatibility: Cần Python 3.8 trở lên để chạy hai công cụ trong scripts. Tốt nhất khi có trình duyệt hoặc tìm kiếm web.
+compatibility: Cần Python 3.8 trở lên để chạy công cụ trong scripts. Tốt nhất khi có trình duyệt hoặc tìm kiếm web.
 ---
 
 # Kịch bản YouTube dễ viral
@@ -23,7 +23,7 @@ Thiếu gì thì tự chọn mặc định và ghi rõ giả định trong bản
 
 ### 2. Lấy top view Việt Nam và nước ngoài
 
-Đọc `references/lay-du-lieu.md` và đi theo đường hợp với công cụ đang có. Cần khoảng 10 video trở lên cho Việt Nam và 10 video trở lên cho nước ngoài, mỗi video có link, view, ngày đăng, số đăng ký. Ghi vào CSV rồi chấm điểm:
+Đọc `references/lay-du-lieu.md` và đi theo đường hợp với công cụ đang có. Mặc định chỉ xét video đăng trong 7 ngày gần nhất, vì trend cũ hơn thường đã nguội lúc người dùng quay xong. Người dùng nói khoảng khác thì theo họ. Cần khoảng 10 video trở lên cho Việt Nam và 10 video trở lên cho nước ngoài, mỗi video có link, view, ngày đăng, số đăng ký. Ghi vào CSV rồi chấm điểm:
 
 ```bash
 python3 scripts/top_video.py tinh du-lieu.csv
@@ -58,7 +58,7 @@ Nghĩ năm ý tưởng. Mỗi ý là một dạng đã chứng minh cộng với
 - **Bằng chứng:** dạng này nổ ở mấy kênh khác nhau?
 - **Độ rộng:** người ngoài ngách có quan tâm không? "Vì sao cà phê đắt thế" rộng hơn "phân tích thị trường cà phê".
 - **Tò mò:** nói được câu hỏi trong một câu không, đáp án có bất ngờ không?
-- **Đúng lúc:** có mùa, lễ hay sự kiện nào sắp tới không?
+- **Đúng lúc:** lúc người dùng đăng thì trend còn không? Xếp loại tin nóng, đang lên, bền hay đang nguội theo mục 2 của `references/lay-du-lieu.md`. Đang nguội thì 0 điểm. Có mùa, lễ sắp tới thì cộng.
 - **Làm được:** người dùng có hình, tư liệu, trải nghiệm để làm không?
 
 Trước khi viết, tìm đúng ý cao điểm nhất thêm một lần bằng tiếng Việt, không lọc gì. Ý dễ nghĩ ra thường đã có cả chục kênh nhỏ làm trong vài tuần gần đây, mỗi video chỉ một hai nghìn view. Gặp cảnh đó thì đổi ý, hoặc đổi hẳn công thức kể.
@@ -93,7 +93,7 @@ Sau đó đọc lại từ đầu với tư cách người xem khó tính. Cuố
 
 ### 9. Giao
 
-Lưu file `kich-ban-<ten-ngan>.md` ở chỗ người dùng mở được. Trong khung chat chỉ nêu: ý tưởng đã chọn và bằng chứng mạnh nhất, ba tiêu đề, câu mở đầu, những chỗ người dùng phải tự bổ sung. Không dán lại cả kịch bản. Người dùng cần bản chỉ có lời để thu âm hay đưa vào giọng máy thì chạy thêm `--loi-doc loi-doc.txt`.
+Lưu file `kich-ban-<ten-ngan>.md` ở chỗ người dùng mở được. Trong khung chat chỉ nêu: ý tưởng đã chọn và bằng chứng mạnh nhất, hạn nên đăng, ba tiêu đề, câu mở đầu, những chỗ người dùng phải tự bổ sung. Không dán lại cả kịch bản. Người dùng cần bản chỉ có lời để thu âm hay đưa vào giọng máy thì chạy thêm `--loi-doc loi-doc.txt`.
 
 ## Mẫu file giao
 
@@ -101,7 +101,7 @@ Lưu file `kich-ban-<ten-ngan>.md` ở chỗ người dùng mở được. Trong
 # Tiêu đề đã chọn
 
 ## Vì sao chọn ý này
-Ba đến năm dòng: ý tưởng, bằng chứng mạnh nhất, khoảng trống Việt với ngoại, giả định đã đặt.
+Ba đến năm dòng: ý tưởng, bằng chứng mạnh nhất, trend thuộc loại nào và nên đăng trước ngày nào, khoảng trống Việt với ngoại, giả định đã đặt.
 
 ## Bằng chứng top view
 | Video | Kênh (đăng ký) | View, tuổi | View/ngày | Học được gì |

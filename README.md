@@ -1,6 +1,6 @@
 # Skill viết kịch bản YouTube dựa trên video top view
 
-Skill dành cho Claude. Bạn đưa chủ đề, Claude tìm các video đang lên trong 7 ngày gần nhất ở Việt Nam và nước ngoài, hoặc ở đúng khu vực bạn chọn, phân tích vì sao chúng nổ, rồi viết kịch bản video dài hoặc Shorts để bạn quay.
+Skill dành cho Claude. Bạn đưa chủ đề, Claude tìm các video đang lên trong 3 ngày gần nhất ở Việt Nam và nước ngoài, hoặc ở đúng khu vực bạn chọn, phân tích vì sao chúng nổ, rồi viết kịch bản video dài hoặc Shorts để bạn quay.
 
 Skill giúp tăng cơ hội, không bảo đảm video sẽ viral.
 
@@ -51,9 +51,9 @@ Cứ nhắn bình thường, Claude sẽ tự dùng skill. Trong Claude Code có
 |---|---|
 | Kịch bản video dài | Viết kịch bản YouTube 8 phút về đời sống người Việt ngày xưa, kênh lồng tiếng, giọng kể chậm |
 | Kịch bản Shorts | Viết kịch bản Shorts 35 giây về mẹo nhà bếp dịp Tết |
-| Trend trong tuần | Tuần này how to, mẹo vặt đang trend gì, Việt Nam và nước ngoài? |
-| Trend ở một nước | Tuần này ở Hàn Quốc đang trend gì về nấu ăn, dọn nhà? |
-| Trend một nhóm nước | Đông Nam Á tuần này có dạng Shorts nào nổ mà Việt Nam chưa làm? |
+| Trend mới nhất | Mấy hôm nay how to, mẹo vặt đang trend gì, Việt Nam và nước ngoài? |
+| Trend ở một nước | Mấy hôm nay ở Hàn Quốc đang trend gì về nấu ăn, dọn nhà? |
+| Trend một nhóm nước | Đông Nam Á mấy hôm nay có dạng Shorts nào nổ mà Việt Nam chưa làm? |
 | Viết cho một vùng miền | Viết kịch bản 8 phút về món Tết miền Tây, dùng từ miền Tây |
 | Kiểm tra một trend | Muối dưa cải 1 ngày còn kịp làm không? |
 | Ý tưởng | Tìm 5 ý tưởng đang nổ ở nước ngoài mà Việt Nam ít người làm, ngách nuôi mèo |
@@ -61,7 +61,7 @@ Cứ nhắn bình thường, Claude sẽ tự dùng skill. Trong Claude Code có
 | Tiêu đề | Viết 3 tiêu đề và thumbnail cho video về cà phê vỉa hè |
 | Sửa kịch bản | Sửa 30 giây đầu của kịch bản này cho cuốn hơn: (dán kịch bản) |
 
-Kết quả sát hơn nếu bạn cho biết thêm: chủ đề, video dài hay Shorts, thời lượng, lộ mặt hay lồng tiếng, và link kênh của bạn. Không ghi gì thêm thì mặc định là video dài 8 đến 10 phút, xét video đăng trong 7 ngày. Muốn khoảng khác thì nói thẳng, ví dụ "hôm nay" hoặc "30 ngày".
+Kết quả sát hơn nếu bạn cho biết thêm: chủ đề, video dài hay Shorts, thời lượng, lộ mặt hay lồng tiếng, và link kênh của bạn. Không ghi gì thêm thì mặc định là video dài 8 đến 10 phút, chọn ý từ video đăng trong 3 ngày qua. Trend nổ từ tuần trước bị xếp là đang nguội dù nhiều view. Muốn khoảng khác thì nói thẳng, ví dụ "hôm nay" hoặc "30 ngày".
 
 ### Khi bạn chọn khu vực
 
@@ -100,7 +100,7 @@ YouTube có vài giới hạn mà skill phải theo. Trang tìm kiếm [không c
 python3 scripts/top_video.py khoa
 ```
 
-Đừng dán khóa vào khung chat hay đưa lên GitHub. Miễn phí 100 lượt tìm mỗi ngày: tìm trong tuần tốn 2 lượt mỗi từ khóa, xem thêm ba tuần trước tốn 4 lượt, Shorts tốn một nửa. Phần API mới được thử với dữ liệu giả lập, chưa thử với khóa thật.
+Đừng dán khóa vào khung chat hay đưa lên GitHub. Miễn phí 100 lượt tìm mỗi ngày: tìm trong 3 ngày tốn 2 lượt mỗi từ khóa, xem thêm bốn tuần trước đó tốn 4 lượt, Shorts tốn một nửa. Phần API mới được thử với dữ liệu giả lập, chưa thử với khóa thật.
 
 ## Tự chạy công cụ
 
@@ -108,7 +108,7 @@ Claude tự chạy các công cụ này, bạn chỉ cần khi muốn dùng riê
 
 ### Tìm trend
 
-Có khóa API thì liệt kê video theo từ khóa và nước. Lệnh đầu tìm trong 7 ngày, lệnh sau xem thêm ba tuần trước đó để biết trend còn nóng không:
+Có khóa API thì liệt kê video theo từ khóa và nước. Lệnh đầu tìm trong 3 ngày, lệnh sau xem thêm bốn tuần trước đó để biết trend còn nóng không:
 
 ```bash
 python3 scripts/top_video.py tim "VN=mẹo nhà bếp" "Hàn Quốc=살림 꿀팁"

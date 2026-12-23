@@ -44,8 +44,9 @@ DOI_CACH_DEM = date(2026, 8, 27)
 
 SAN_VIEW = 10_000  # kênh 60 đăng ký được 1.700 view có view/sub rất đẹp, nhưng chưa chứng minh được gì
 IT_NHAT = 5        # ít hơn chừng này video thì thứ hạng không nói lên điều gì
-DONG_KENH = 8      # từ chừng này kênh cùng nổ trong tuần thì phải xem có đúng là cùng một chuyện không
-MOI, CU = 7, 31    # so 7 ngày qua với 8 đến 31 ngày trước để biết trend đang lên hay đang nguội
+DONG_KENH = 8      # từ chừng này kênh cùng nổ trong 3 ngày thì phải xem có đúng là cùng một chuyện không
+MOI, TUAN, CU = 3, 7, 31  # so 3 ngày qua với 4 đến 31 ngày trước. Trend nổ từ tuần trước thì lúc người dùng quay xong đã nguội
+HAN_DAI, HAN_SHORTS = 3, 2  # số ngày để kịp đăng khi trend đang lên
 
 # Mã nước: các tên gọi (tên đầu để in ra, tên sau là cách trang kênh YouTube ghi), và tiếng ưu tiên khi tìm qua API.
 NUOC = {"VN": ("Việt Nam|Vietnam", "vi"), "US": ("Mỹ|Hoa Kỳ|United States", "en"), "GB": ("Anh|Vương quốc Anh|United Kingdom", "en"),
@@ -215,17 +216,18 @@ def dem_nuoc(so):
 
 # ---------- Trend còn kịp làm không ----------
 
-def xep_loai(moi, tuan_truoc, xa, cu, dinh_moi=0, dinh_cu=0, bi_cat=False):
-    """Loại trend, từ số kênh có video nổ trong 7 ngày qua (moi), 8 đến 14 ngày trước (tuan_truoc), 15 đến 31 ngày
-    trước (xa), cả quãng 8 đến 31 ngày trước (cu), và view của video cao nhất tuần này so với quãng đó.
+def xep_loai(moi, trong_tuan, xa, cu, dinh_moi=0, dinh_cu=0, bi_cat=False, gia=None):
+    """Loại trend, từ số kênh có video nổ trong 3 ngày qua (moi), 4 đến 7 ngày trước (trong_tuan), 8 đến 31 ngày
+    trước (xa), cả quãng 4 đến 31 ngày trước (cu), và view của video cao nhất 3 ngày qua so với quãng đó.
 
     So bằng tổng view chứ không bằng view/ngày: video mới chưa kịp gom đủ view, nên đã vượt video cũ thì chắc là đang lên.
+    gia: số kênh có video nổ từ hơn hai tuần trước. Không có thì trend còn non, đông kênh vẫn là đang nóng.
     bi_cat: quãng cũ có quá nhiều video nên danh sách bị cắt bớt, số kênh hai bên không so được với nhau."""
-    giu_nguyen = cu * MOI / (CU - MOI)  # trend giữ nguyên sức thì tuần này phải có chừng này kênh
+    giu_nguyen = cu * MOI / (CU - MOI)  # trend giữ nguyên sức thì 3 ngày qua phải có chừng này kênh
     if moi >= 2 and dinh_moi >= 2 * dinh_cu or moi >= 3 and moi >= 2 * giu_nguyen and not bi_cat:
         return "Đang lên"
-    if moi >= 2 and xa <= 1:  # trend mới nhú trong hai tuần
-        return "Đang lên" if moi >= tuan_truoc / 2 else "Đang nguội"
+    if moi >= 2 and xa <= 1 or moi >= 3 and (xa if gia is None else gia) <= 1:  # mới nhú trong tuần, hoặc trong hai tuần mà vẫn đông kênh
+        return "Đang lên" if moi >= trong_tuan / 2 else "Đang nguội"
     if cu >= 2:
         yeu = moi < giu_nguyen / 2 and dinh_moi <= dinh_cu  # ít kênh hẳn đi, và không ai vượt được mức cũ
         return "Đang nguội" if yeu or (moi <= giu_nguyen and dinh_moi < dinh_cu / 10) else "Bền"
@@ -236,7 +238,7 @@ MANH = ["Đang lên", "Bền", "Đang nguội", "Chưa rõ", "Chưa thấy nổ"
 
 
 def nen_lam(loai, hom_nay, la_shorts):
-    han = (hom_nay + timedelta(days=3 if la_shorts else 7)).strftime("%d/%m")
+    han = (hom_nay + timedelta(days=HAN_SHORTS if la_shorts else HAN_DAI)).strftime("%d/%m")
     return {"Đang lên": f"Làm ngay, đăng trước {han}",
             "Bền": "Không gấp, cần góc riêng",
             "Đang nguội": "Bỏ, hoặc chỉ mượn cách kể",
@@ -263,8 +265,9 @@ def in_trend(videos, da_tim, hom_nay, la_shorts, san):
             o.append((kenh, f"{len(no)} video nổ của {kenh} kênh, cao nhất {gon(no[0]['_view'])} view sau {no[0]['_tuoi']} ngày" if no else "0 video nổ", no))
         thieu_cu |= bool(ds) and not any(v["_tuoi"] and v["_tuoi"] > MOI for v in ds)
         no_cu = o[1][2]
-        loai = xep_loai(o[0][0], dem_kenh(v for v in no_cu if v["_tuoi"] <= 2 * MOI), dem_kenh(v for v in no_cu if v["_tuoi"] > 2 * MOI),
-                        o[1][0], *(no[0]["_view"] if no else 0 for _, _, no in o), len(no_cu) >= 8)
+        loai = xep_loai(o[0][0], dem_kenh(v for v in no_cu if v["_tuoi"] <= TUAN), dem_kenh(v for v in no_cu if v["_tuoi"] > TUAN),
+                        o[1][0], *(no[0]["_view"] if no else 0 for _, _, no in o), len(no_cu) >= 8,
+                        dem_kenh(v for v in no_cu if v["_tuoi"] > 2 * TUAN))
         print(f"| {ten_nuoc(vung)}: {tu} | {o[0][1]} | {o[1][1]} | **{loai}** | {nen_lam(loai, hom_nay, la_shorts)} |")
         if o[0][0] >= DONG_KENH:
             dong_kenh.append(tu)
@@ -289,13 +292,13 @@ def in_trend(videos, da_tim, hom_nay, la_shorts, san):
         for tu, v in mau:
             print(f"- {tu}: {lien_ket(v)}, {v.get('kenh') or 'chưa rõ kênh'}, {gon(v['_view'])} view sau {v['_tuoi']} ngày")
     if lech_nuoc:
-        print(f"\nKênh nổ tuần này phần lớn khai ở nước khác: {'; '.join(lech_nuoc)}. "
+        print(f"\nKênh nổ {MOI} ngày qua phần lớn khai ở nước khác: {'; '.join(lech_nuoc)}. "
               "Cần đúng nước thì chạy lại với --dung-nuoc, hoặc tìm bằng thứ tiếng chỉ nước đó dùng.")
     if thieu_kenh:
         print("\nCó video chưa rõ kênh (trang tìm kiếm Shorts không ghi tên kênh), mỗi video như vậy được tính là một kênh. "
               "Mở các video đứng đầu xem có phải của cùng một kênh không rồi mới kết luận.")
     if dong_kenh:
-        print(f"\nTuần này có từ {DONG_KENH} kênh trở lên cùng nổ với: {', '.join(dong_kenh)}. Các tiêu đề nói cùng một chuyện thì đúng là trend lớn. "
+        print(f"\n{MOI} ngày qua có từ {DONG_KENH} kênh trở lên cùng nổ với: {', '.join(dong_kenh)}. Các tiêu đề nói cùng một chuyện thì đúng là trend lớn. "
               "Mỗi video một chuyện thì từ khóa còn rộng, kết luận trên chưa dùng được, hãy thử từ khóa sát ý định làm.")
     if thieu_cu:
         print(f"\nCó từ khóa chưa có video nào cũ hơn {MOI} ngày. Nếu chưa xem trang lọc theo tháng thì chưa kết luận được là đang lên.")
@@ -577,7 +580,7 @@ def main():
     b = lenh.add_parser("tim", help="liệt kê video qua YouTube Data API")
     b.add_argument("tu_khoa", nargs="+", help='dạng "VN=từ khóa", "US=keyword" hay "Hàn Quốc=..."; không ghi nước thì hiểu là VN')
     b.add_argument("--ngay", type=int, default=MOI, help=f"lấy video đăng trong N ngày gần đây (mặc định {MOI}). Từ {MOI + 1} ngày trở lên thì "
-                   "tách riêng tuần này với quãng trước đó để thấy trend còn nóng không")
+                   f"tách riêng {MOI} ngày qua với quãng trước đó để thấy trend còn nóng không")
     b.add_argument("--tu", type=date.fromisoformat, help="lấy video đăng từ ngày này, dạng 2026-01-10 (thay cho --ngay)")
     b.add_argument("--den", type=date.fromisoformat, help="đến hết ngày này, dùng cùng --tu")
     b.add_argument("--loai", choices=["dai", "shorts", "tatca"], default="dai")

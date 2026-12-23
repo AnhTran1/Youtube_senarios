@@ -27,9 +27,9 @@ Thiếu gì thì tự chọn mặc định và ghi rõ giả định trong bản
 
 Đọc `references/lay-du-lieu.md` rồi chọn nguồn theo thứ đang có: trang kênh mở bằng trình duyệt, khóa YouTube API, YouTube Studio của người dùng, hoặc link và ảnh họ gửi. Trang tìm kiếm của YouTube thì soạn đường dẫn cho người dùng bấm mở, vì YouTube không cho công cụ tự động vào trang đó.
 
-Mặc định chỉ xét video đăng trong 7 ngày gần nhất, vì trend cũ hơn thường đã nguội lúc người dùng quay xong. Người dùng nói khoảng khác thì theo họ.
+**Chọn ý chỉ dựa trên video đăng trong 3 ngày gần nhất,** cả video dài lẫn Shorts. Trend đã nổ cả tuần thì lúc người dùng quay và dựng xong là nguội. Video cũ hơn chỉ dùng cho hai việc: đối chiếu xem trend đang lên hay đang nguội, và học cách kể. Dùng tới thì ghi rõ tuổi của nó. Người dùng nói "tuần này" theo kiểu chung chung thì vẫn lấy 3 ngày, nêu hẳn khoảng khác ("30 ngày") thì theo họ.
 
-Đi từ rộng đến hẹp: xem các kênh trong ngách hoặc vài từ khóa rộng để thấy ý, rồi từ khóa sát từng ý để kiểm tra. Cần khoảng 10 video trở lên cho Việt Nam và 10 video trở lên cho nước ngoài (hoặc cho từng khu vực người dùng nêu), mỗi video có link, view, ngày đăng, nên có số đăng ký.
+Đi từ rộng đến hẹp: xem các kênh trong ngách hoặc vài từ khóa rộng để thấy ý, rồi từ khóa sát từng ý để kiểm tra. Một ý đáng tin khi có ít nhất hai kênh khác nhau cùng nổ trong 3 ngày qua, ở một nước hay ở hai nước. Mỗi video cần có link, view, ngày đăng, nên có số đăng ký. Ba ngày thì ít video, không đủ để thấy công thức của ngách, nên khi giải mã ở bước 3 cứ lấy thêm video cũ hơn. Không ý nào đủ hai kênh thì nói thẳng là chưa thấy trend rõ, đưa ý mới có một kênh kèm lời cảnh báo, đừng lấy trend tuần trước ra thế chỗ.
 
 Số liệu đọc từ trang YouTube, từ Studio hay người dùng gửi thì gom vào một file CSV rồi chạy:
 
@@ -38,9 +38,9 @@ python3 scripts/top_video.py trend du-lieu.csv
 python3 scripts/top_video.py tinh du-lieu.csv
 ```
 
-`trend` cho biết từng ý đang lên, bền hay đang nguội, nên đăng trước ngày nào, và cùng một ý thì đang nổ ở nước nào. `tinh` chấm điểm từng video để chọn video mẫu.
+`trend` so 3 ngày qua với bốn tuần trước đó để biết từng ý đang lên, bền hay đang nguội, nên đăng trước ngày nào, và cùng một ý thì đang nổ ở nước nào. `tinh` chấm điểm từng video để chọn video mẫu.
 
-Có khóa API thì `python3 scripts/top_video.py tim "VN=..." "KR=..." --ngay 31` liệt kê video của tuần này và ba tuần trước. Quy định của YouTube cấm tạo chỉ số mới từ số liệu API, nên đọc danh sách rồi tự xếp loại theo bảng ở mục 7 của `references/lay-du-lieu.md`, đừng đưa nó vào hai lệnh trên.
+Có khóa API thì `python3 scripts/top_video.py tim "VN=..." "KR=..." --ngay 31` liệt kê riêng video của 3 ngày qua và của bốn tuần trước đó. Quy định của YouTube cấm tạo chỉ số mới từ số liệu API, nên đọc danh sách rồi tự xếp loại theo bảng ở mục 7 của `references/lay-du-lieu.md`, đừng đưa nó vào hai lệnh trên.
 
 Không lấy được số liệu thì nói thẳng và ghi "chưa kiểm chứng" ở chỗ tương ứng. Không bịa view, link hay tên kênh: người dùng sẽ bỏ công quay dựa trên những con số này.
 
@@ -77,7 +77,7 @@ Nghĩ năm ý tưởng. Mỗi ý là một dạng đã chứng minh cộng với
 - **Độ rộng:** người ngoài ngách có quan tâm không? "Vì sao cà phê đắt thế" rộng hơn "phân tích thị trường cà phê".
 - **Tò mò:** nói được câu hỏi trong một câu không, đáp án có bất ngờ không?
 - **Đúng lúc:** lúc người dùng đăng thì trend còn không? Lấy loại đã xếp ở bước 2: đang lên 2 điểm, bền hoặc chưa rõ 1 điểm, đang nguội 0 điểm. Có mùa, lễ sắp tới thì cộng 1, tối đa vẫn là 2.
-- **Làm được:** người dùng có hình, tư liệu, trải nghiệm để làm không?
+- **Làm được:** người dùng có hình, tư liệu, trải nghiệm để làm không, và có kịp quay dựng trong 2 đến 3 ngày không? Trend đang lên mà phải chuẩn bị cả tuần thì cho 0 điểm, hoặc thu nhỏ lại: một bối cảnh, ít cảnh quay, lồng tiếng.
 
 Trước khi viết, kiểm tra đúng ý cao điểm nhất thêm một lần bằng tiếng Việt, không lọc gì, theo cách ở bước 4. Ý dễ nghĩ ra thường đã có cả chục kênh nhỏ làm trong vài tuần gần đây, mỗi video chỉ một hai nghìn view. Gặp cảnh đó thì đổi ý, hoặc đổi hẳn công thức kể.
 
@@ -162,7 +162,7 @@ Trong phần Kịch bản, công cụ đo hiểu các quy ước sau:
 
 Hỏi theo khu vực ("tuần này ở Hàn Quốc đang trend gì?") thì làm y như vậy với khu vực đó, thêm cột **Nổ ở đâu** và nghĩa tiếng Việt của tiêu đề gốc. Ý đang nguội thì không đưa vào bảng, chỉ nhắc tên ở dưới để người dùng khỏi mất công. Cuối cùng mời họ chọn một ý để viết kịch bản.
 
-**"Trend này còn kịp làm không?"** Xem đúng từ khóa đó trong tuần này và ba tuần trước, xếp loại, rồi trả lời loại, hạn đăng và bằng chứng.
+**"Trend này còn kịp làm không?"** Xem đúng từ khóa đó trong 3 ngày qua và bốn tuần trước đó, xếp loại, rồi trả lời loại, hạn đăng và bằng chứng.
 
 **Theo dõi một nhóm kênh:** mở trang từng kênh, chạy đoạn C của `scripts/doc_trang.js`, báo video nào đang vượt mức thường ngày mấy lần và học được gì.
 

@@ -37,7 +37,7 @@ Những thứ trông như bộ lọc nước mà không phải: `gl=` và `hl=` 
 
 1. **Xem các kênh ở đó.** Tìm web bằng tiếng nước đó để lấy tên kênh trong ngách, mở trang 5 đến 8 kênh và chạy đoạn C (mục 4 của `lay-du-lieu.md`). Có khóa API thì tìm thẳng bằng cụm từ ở mục 4 bên dưới. Ghi nghĩa tiếng Việt cho từng ý đáng chú ý.
 2. **Lọc ý mang về được.** Bỏ những ý gắn với một ngày lễ vừa qua, một người nổi tiếng hay món đồ Việt Nam không có. Ngày 22/12/2026, tìm "cách làm" bằng tiếng Hàn thì đứng đầu là cháo đậu đỏ ngày Đông chí, mà Đông chí đúng là hôm đó: thấy được thì đã muộn.
-3. **Kiểm tra bằng từ khóa sát ý,** lấy chữ từ chính tiêu đề bản xứ vừa thấy, đừng tự dịch từ tiếng Việt. Cần cả tuần này lẫn ba tuần trước đó.
+3. **Kiểm tra bằng từ khóa sát ý,** lấy chữ từ chính tiêu đề bản xứ vừa thấy, đừng tự dịch từ tiếng Việt. Cần cả 3 ngày qua lẫn bốn tuần trước đó.
 4. **Tìm cùng ý đó ở nơi có người xem,** bằng hai, ba cách gọi. Mùa nào thức nấy thì xem cả dịp này năm ngoái.
 5. **So các nước.** Số liệu đọc từ trang YouTube thì đặt `Y` cùng một tên ý cho mọi nước trong đoạn A, B của `scripts/doc_trang.js`: lệnh `trend` sẽ in thêm một dòng cho biết ý đó đang lên, bền, hay chưa thấy nổ ở từng nơi. Số liệu từ API thì đọc hai danh sách cạnh nhau.
 
@@ -51,10 +51,10 @@ Không có khóa thì bước 3 và 4 cần trang tìm kiếm: soạn đường 
 
 Hai ví dụ thật, ngày 22/12/2026:
 
-- **Hai nơi cùng nổ, tìm chỗ khác nhau.** Ở Nhật, [một video củ cải muối](https://youtu.be/-csQ5feWGNY) hứa "bạn sẽ không bao giờ mua món này ở siêu thị nữa" và được 1,3 triệu view sau 6 ngày. Ở Việt Nam, ba kênh cũng nổ trong tuần với món ngâm, món muối, cao nhất là [củ cải ngâm nước mắm](https://youtu.be/C04xJIsijqY) 75 nghìn view. Vậy đây không phải khoảng trống. Lời hứa "đừng mua nữa", "khỏi phơi nắng" thì tiêu đề Việt cũng đã dùng. Thứ chưa thấy ở các tiêu đề Việt là kiểu làm gọn của hai kênh Nhật khác, [cho củ cải vào túi là xong](https://youtu.be/GfVezWbHRDo): video cao hơn được 327 nghìn view sau hai tuần.
+- **View khủng nhưng đã muộn.** Ở Nhật, [một video củ cải muối](https://youtu.be/-csQ5feWGNY) được 1,3 triệu view sau 6 ngày, nhưng 3 ngày qua không kênh Nhật nào nổ tiếp với món này. Ở Việt Nam cũng chỉ còn một video 23 nghìn view, trong khi các tuần trước có năm kênh. Vậy đừng chạy theo món củ cải. Thứ mượn được là cách hứa: "bạn sẽ không bao giờ mua món này ở siêu thị nữa", đem dùng cho món đang nóng.
 - **Nơi kia nổ, ở nhà vắng.** Ở Hàn Quốc, [video chia nhỏ đồ mua nhiều để trữ tủ lạnh](https://youtu.be/9kZpSNSF9lQ) được 104 nghìn view sau một ngày, kênh bình thường 47 nghìn. Kênh [꿀주부](https://www.youtube.com/@Honeyjubu/videos) cũng có một video sắp tủ lạnh sau khi đi Costco được 1,1 triệu sau một tháng, bình thường 696 nghìn. Tìm "cách bảo quản thực phẩm trong tủ lạnh" thì cả tháng không có video Việt nào cùng ý vượt 10 nghìn, trong khi 4 năm trước [một video bảo quản thịt](https://youtu.be/IgKBvHpWhSQ) từng được 1,2 triệu. Đừng vội mừng: một kênh Việt năm ngoái được [218 nghìn view](https://youtu.be/AjQz7Wg66eE) với cách cấp đông thịt cá, ba tuần trước [làm tiếp](https://youtu.be/lZv7C5QN7CI) chỉ được 2 nghìn. Vậy người Việt có quan tâm, nhưng kể lại kiểu cũ thì dễ ế. Phải mang góc kể của Hàn về, như chia nhỏ đồ sắm Tết trong một buổi.
 
-**Google Trends theo nước:** đổi mã nước trong `https://trends.google.com/trending?geo=KR&hours=168&hl=vi`, chờ khoảng 6 giây cho bảng hiện đủ. Phần lớn là tin tức và người nổi tiếng.
+**Google Trends theo nước:** đổi mã nước trong `https://trends.google.com/trending?geo=KR&hours=48&hl=vi`, chờ khoảng 6 giây cho bảng hiện đủ. Phần lớn là tin tức và người nổi tiếng.
 
 ## 4. Bảng nước và cụm từ bản xứ
 
@@ -101,10 +101,10 @@ Bằng trình duyệt thì tối đa ba nước mỗi lần, mỗi nước 4 đ�
 
 YouTube không có bộ lọc tỉnh thành và không cho biết kênh ở tỉnh nào. Dùng các dấu hiệu sau:
 
-- **Kênh của vùng.** Tìm web `kênh nấu ăn miền Tây Cà Mau Sóc Trăng` (giới hạn trong `youtube.com`) ra ngay cả loạt kênh mang tên quê, như Cô Ba Sóc Trăng, Cô Tư Miền Tây. Mở trang từng kênh và chạy đoạn C. Ngày 22/12/2026, Cô Ba Sóc Trăng thường được khoảng 1 nghìn view, riêng [mẹo luộc rau xanh mướt](https://youtu.be/fvJ5shBAnQs) được 13 nghìn sau 6 ngày, gấp gần 12 lần. Kênh vùng thường nhỏ, nên nhìn số lần vượt mức thường, và chạy `trend` thì hạ sàn, ví dụ `--san-view 3000`.
+- **Kênh của vùng.** Tìm web `kênh nấu ăn miền Tây Cà Mau Sóc Trăng` (giới hạn trong `youtube.com`) ra ngay cả loạt kênh mang tên quê, như Cô Ba Sóc Trăng, Cô Tư Miền Tây. Mở trang từng kênh và chạy đoạn C. Ngày 23/12/2026, Cô Ba Sóc Trăng thường được khoảng 1 nghìn view, riêng [mẹo chiên trứng không dầu](https://youtu.be/uxM2plrXbb0) được 4,3 nghìn sau 2 ngày, gấp hơn 4 lần. Kênh vùng thường nhỏ, nên nhìn số lần vượt mức thường, và chạy `trend` thì hạ sàn, ví dụ `--san-view 3000`.
 - **Tên nơi chốn kèm chủ đề:** "miền tây", "chợ nổi", "đà lạt", "sóc trăng".
 - **Từ của vùng.** Tìm bằng đúng từ người ở đó dùng, vì mỗi từ ra một nhóm video khác nhau.
-- **Google Trends theo tỉnh:** `https://trends.google.com/trending?geo=VN-SG&hours=168&hl=vi`. TP.HCM là `VN-SG`, Hà Nội `VN-HN`, Đà Nẵng `VN-DN`, Cần Thơ `VN-CT`. Tỉnh khác thì bấm nút chọn nơi, Google vẫn dùng 63 tỉnh cũ. Trang này cho biết cả vùng đang nói chuyện gì, ít khi ra ý làm video: phần lớn là bóng đá, xổ số, tin tức, và ngoài Hà Nội với TP.HCM thì chỉ có vài chục dòng.
+- **Google Trends theo tỉnh:** `https://trends.google.com/trending?geo=VN-SG&hours=48&hl=vi`. TP.HCM là `VN-SG`, Hà Nội `VN-HN`, Đà Nẵng `VN-DN`, Cần Thơ `VN-CT`. Tỉnh khác thì bấm nút chọn nơi, Google vẫn dùng 63 tỉnh cũ. Trang này cho biết cả vùng đang nói chuyện gì, ít khi ra ý làm video: phần lớn là bóng đá, xổ số, tin tức, và ngoài Hà Nội với TP.HCM thì chỉ có vài chục dòng.
 - **Tỉnh nào hay tìm từ nào trên YouTube:** đưa người dùng tự mở `https://trends.google.com/trends/explore?date=today%203-m&geo=VN&gprop=youtube&q=dưa%20cải,dưa%20muối&hl=vi`, thay hai từ cần so, rồi bấm biểu tượng danh sách ở ô "Mức độ quan tâm theo tiểu vùng" và gửi ảnh chụp. Đừng tự mở bằng công cụ, vì Google không cho công cụ tự động vào trang này ([robots.txt](https://trends.google.com/robots.txt)). Con số là tỉ lệ trong tổng lượt tìm của từng tỉnh, không phải số lượt.
 
 Vì sao từ ngữ quan trọng, theo số liệu 90 ngày xem ngày 22/12/2026: "dưa cải" được tìm trên YouTube nhiều nhất ở Hậu Giang, Bạc Liêu, Cà Mau, Kiên Giang, Bến Tre, tức là miền Tây. "Dưa muối" thì ở Đắk Nông, Sóc Trăng, Sơn La, Hà Tĩnh, Nghệ An.

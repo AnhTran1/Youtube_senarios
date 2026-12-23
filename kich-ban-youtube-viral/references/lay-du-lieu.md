@@ -29,12 +29,12 @@ Các nguồn bổ sung cho nhau, có gì dùng nấy. Chưa có khóa thì đừ
 
 ## 2. Chọn từ khóa, thị trường, khoảng thời gian
 
-- **Đi từ rộng đến hẹp.** Từ khóa rộng ("cách làm", "mẹo hay") để thấy ý, nhưng kết quả lẫn cả game, làm móng, phim bộ nên không kết luận được gì từ đó. Thấy ý hay thì tìm lại bằng từ khóa sát ý ấy rồi mới xếp loại trend. Ví dụ ngày 22/12/2026: "cách làm" cho thấy một video muối dưa được 206 nghìn view sau 6 ngày, tìm tiếp "muối dưa cải" thì thấy hai kênh cùng nổ trong tuần, cao hơn hẳn ba tuần trước đó.
+- **Đi từ rộng đến hẹp.** Từ khóa rộng ("cách làm", "mẹo hay") để thấy ý, nhưng kết quả lẫn cả game, làm móng, phim bộ nên không kết luận được gì từ đó. Thấy ý hay thì tìm lại bằng từ khóa sát ý ấy rồi mới xếp loại trend. Ví dụ ngày 22/12/2026: "cách làm" cho thấy một video muối dưa được 206 nghìn view sau 6 ngày, tìm tiếp "muối dưa cải" thì cả sáu kênh từng nổ đều đã đăng từ 6 ngày trở lên, 3 ngày qua không có ai. Nhìn số view thì tưởng đang nóng, thật ra trend này đang nguội.
 - **Trộn hai loại cụm,** 2 đến 3 cụm cho mỗi thị trường: cụm chỉ ngách ("lịch sử việt nam") cho biết đối thủ, cụm chỉ dạng video ("vì sao", "thử thách 24h", "100 năm trước") lộ ra công thức đang nổ.
 - **Kiểm tra Việt Nam đã ai làm chưa thì tìm không lọc:** bỏ `sp` khỏi đường dẫn và đặt `SAN = 0` ở đoạn A, hoặc dùng `tim ... --tu 2010-01-01` nếu có khóa. Tìm thêm tên đồ vật cụ thể ("ổ rơm", "đắp chiếu"). Bộ lọc kèm cụm dài dễ báo trống nhầm: ngày 22/12/2026, "cách bóc đậu nhanh bằng vòng tay" kèm lọc nhiều người xem ra trang trống, bỏ lọc thì ra cả loạt video bóc đậu.
 - **Muốn xem nước nào thì gõ tiếng nước đó,** bằng từ người bản xứ dùng, đừng dịch từng chữ. "Mẹo tiết kiệm lương 10 triệu" thành "how to save money low income", không phải "tips saving salary 10 million". Cụm từ sẵn cho từng nước và cách lọc theo nước của kênh nằm trong `khu-vuc.md`.
 - **Chọn nước nào:** người dùng đã nêu nước hay vùng thì chỉ theo khu vực đó, đọc `khu-vuc.md`. Không nêu thì luôn có Mỹ (US), thêm một nước gần Việt Nam về khí hậu, món ăn hay nếp sống: Ấn Độ, Thái Lan, Indonesia, Hàn Quốc, Nhật Bản, Đài Loan. Ý tưởng từ các nước này thường Việt hóa dễ hơn ý tưởng Mỹ.
-- **Khoảng thời gian:** bắt đầu từ 7 ngày. Người dùng còn phải quay và dựng, video đã nổ từ ba bốn tuần trước thì lúc họ đăng thường đã nguội. Cần bám tin nóng thì xem thêm hôm nay. Tuần đó có dưới 5 video trên 10 nghìn view thì đổi từ khóa trước, vẫn ít mới nới ra 30 ngày và nói rõ là đã nới. Video 12 tháng chỉ dùng để học cách kể.
+- **Khoảng thời gian:** 3 ngày. Người dùng còn phải quay và dựng, nên trend đã nổ cả tuần thì lúc họ đăng thường đã nguội. Trong 3 ngày có dưới 5 video trên 10 nghìn view thì làm theo thứ tự: đổi từ khóa, thêm nước khác, rồi hạ sàn xuống `--san-view 3000`, vì video mới chưa kịp gom view. Vẫn ít thì nới ra 7 ngày là tối đa, và nói rõ là đã nới. Video cũ hơn chỉ dùng để học cách kể.
 
 ## 3. Đón trend sớm
 
@@ -43,14 +43,14 @@ Các nguồn bổ sung cho nhau, có gì dùng nấy. Chưa có khóa thì đừ
 | Nguồn | Cách xem | Dùng để |
 |---|---|---|
 | Kênh cùng ngách, trong nước và nước ngoài | Mở trang 5 đến 8 kênh, chạy đoạn C (mục 4) | Thấy video đang vượt mức thường ngày của chính kênh đó. Một ý vượt trội ở hai kênh trở lên là dấu hiệu rất mạnh |
-| Nước ngoài tuần này | Từ khóa nước ngoài, lọc 7 ngày | Tìm dạng nhiều kênh ở đó cùng nổ mà Việt Nam chưa thấy |
+| Nước ngoài 3 ngày qua | Từ khóa nước ngoài, trang lọc tuần này, chỉ lấy video từ 3 ngày trở lại | Tìm dạng nhiều kênh ở đó cùng nổ mà Việt Nam chưa thấy |
 | Cùng mùa năm ngoái | Ví dụ quanh Tết 2026 (17/2): thêm `after:2026-01-10 before:2026-02-25` vào từ khóa, mã `CAMSAhAB`; có khóa thì `tim ... --tu 2026-01-10 --den 2026-02-25` | Trước Tết, Trung thu, mùa thi: ý nào từng nổ, và nổ khi đăng trước lễ bao nhiêu ngày |
 | Gợi ý ở ô tìm kiếm | Nhờ người dùng gõ "cách làm " có dấu cách ở cuối, không bấm tìm, rồi chụp danh sách hiện ra | Biết người ta đang gõ gì |
 | Google Trends | Xem ngay dưới | Biết chuyện nào còn nóng, chuyện nào đã tắt |
 
 Hai trang Google Trends sau không cần đăng nhập (thử ngày 22/12/2026):
 
-- **Đang thịnh hành:** `https://trends.google.com/trending?geo=VN&hours=168&hl=vi`. "Đang hoạt động" là còn nóng, "Kéo dài X giờ" là đã tắt. Phần lớn là tin tức, thể thao, người nổi tiếng. Lọc theo chủ đề bằng nút "Tất cả danh mục" (thêm `&category=5` là đồ ăn), chờ khoảng 6 giây cho bảng đổi, và chỉ tính những dòng đang hiện. Mục đồ ăn thường chỉ có vài dòng, chủ yếu là tin giá cả.
+- **Đang thịnh hành:** `https://trends.google.com/trending?geo=VN&hours=48&hl=vi` (48 giờ qua; `hours=24` là một ngày). "Đang hoạt động" là còn nóng, "Kéo dài X giờ" là đã tắt. Phần lớn là tin tức, thể thao, người nổi tiếng. Lọc theo chủ đề bằng nút "Tất cả danh mục" (thêm `&category=5` là đồ ăn), chờ khoảng 6 giây cho bảng đổi, và chỉ tính những dòng đang hiện. Mục đồ ăn thường chỉ có vài dòng, chủ yếu là tin giá cả.
 - **Tìm kiếm trên YouTube:** `https://trends.google.com/trends/explore?date=now%207-d&geo=VN&gprop=youtube&q=TỪ+KHÓA&hl=vi`, xem các cụm từ "Gia tăng". Trang này cũng không cho công cụ tự động vào ([robots.txt](https://trends.google.com/robots.txt)), nên đưa đường dẫn để người dùng tự mở rồi gửi ảnh chụp. Google báo sắp đóng trang, không mở được thì bỏ qua.
 
 ## 4. Xem trên trang YouTube
@@ -58,8 +58,8 @@ Hai trang Google Trends sau không cần đăng nhập (thử ngày 22/12/2026):
 **Trang kênh và trang video: trợ lý tự mở.** Đây là cách tìm ý theo ngách, theo nước, theo vùng mà không cần tới trang tìm kiếm:
 
 1. Tìm kênh bằng tìm kiếm web, giới hạn trong `youtube.com` nếu công cụ cho phép, bằng tiếng của nơi cần xem: `살림 요리 채널`, `kênh nấu ăn miền Tây Cà Mau Sóc Trăng`. Kết quả có sẵn đường dẫn kênh.
-2. Mở `https://www.youtube.com/@kenh/videos` (hoặc `/shorts`) của 5 đến 8 kênh, chờ khoảng 3 giây, rồi chạy **đoạn C** của `scripts/doc_trang.js` bằng công cụ chạy JavaScript của trình duyệt. Đoạn này cho số đăng ký, mức view thường ngày, 5 video nhiều view nhất trong tháng và gấp mấy lần mức thường, và báo luôn nếu kênh đã ngừng đăng.
-3. Ý nào cùng vượt trội ở hai kênh trở lên thì đem kiểm tra kỹ. Ví dụ ngày 22/12/2026 ở Hàn Quốc, chuyện sắp tủ lạnh sau khi đi Costco được [104 nghìn view sau một ngày](https://youtu.be/9kZpSNSF9lQ) ở kênh 살림맨 (thường 47 nghìn) và 1,1 triệu view sau một tháng ở kênh [꿀주부](https://www.youtube.com/@Honeyjubu/videos) (thường 696 nghìn).
+2. Mở `https://www.youtube.com/@kenh/videos` (hoặc `/shorts`) của 5 đến 8 kênh, chờ khoảng 3 giây, rồi chạy **đoạn C** của `scripts/doc_trang.js` bằng công cụ chạy JavaScript của trình duyệt. Đoạn này cho số đăng ký, mức view thường ngày, các video đăng trong 3 ngày qua gấp mấy lần mức thường, rồi vài video cũ hơn để đối chiếu, và báo luôn nếu kênh đã ngừng đăng. Video mới một ngày mà đã vượt mức thường là dấu hiệu mạnh, vì nó chưa gom đủ view.
+3. Ý nào cùng vượt trội ở hai kênh trở lên trong 3 ngày qua thì đem kiểm tra kỹ. Mới một kênh thì tìm thêm kênh khác xem có ai làm cùng ý không. Ví dụ ngày 22/12/2026 ở Hàn Quốc, chuyện sắp tủ lạnh sau khi đi Costco được [104 nghìn view sau một ngày](https://youtu.be/9kZpSNSF9lQ) ở kênh 살림맨 (thường 47 nghìn) và 1,1 triệu view sau một tháng ở kênh [꿀주부](https://www.youtube.com/@Honeyjubu/videos) (thường 696 nghìn).
 4. Mở 3 đến 5 video định học theo (`https://youtu.be/MÃ`) và chạy **đoạn D**: có like, ngày đăng chính xác, tiêu đề gốc, tên kênh.
 
 Muốn biết kênh ở nước nào thì mở `/@kenh/about` rồi chạy lại đoạn C.
@@ -69,7 +69,7 @@ Muốn biết kênh ở nước nào thì mở `/@kenh/about` rồi chạy lại
 1. Soạn sẵn 3 đến 6 đường dẫn dạng `https://www.youtube.com/results?search_query=TỪ+KHÓA&sp=MÃ`, cái cần nhất ở trên, và nói một câu vì sao cần họ bấm giúp.
 2. Trang mở ở nơi trợ lý xem được (khung trình duyệt của Claude, Claude in Chrome) thì chạy **đoạn A** cho video dài, **đoạn B** cho Shorts, ngay trên trang đang mở. Từ khóa tiếng nước ngoài thì sửa `NUOC` ở đầu đoạn. Muốn so cùng một ý giữa các nước thì đặt `Y` là tên ý. Kết quả là CSV, dán nguyên vào một file, các lần sau dán nối tiếp xuống dưới.
 3. Trang mở ở chỗ khác thì nhờ họ chụp màn hình, hoặc chọn hết chữ trên trang, chép rồi dán vào khung chat, và ghi CSV theo mẫu ở mục 7.
-4. Có đủ trang lọc theo tuần và theo tháng của cùng một từ khóa thì mới biết trend đang lên hay đang nguội.
+4. YouTube không có bộ lọc 3 ngày. Dùng trang lọc theo tuần: đoạn A và B giữ lại mọi video của 3 ngày qua và đếm riêng. Có thêm trang lọc theo tháng của cùng từ khóa thì mới biết trend đang lên hay đang nguội. Trang theo tuần có trên 20 video thì mở thêm trang hôm nay, vì video mới dễ bị video cũ nhiều view hơn đẩy xuống.
 
 | Muốn lấy (đã thử ngày 22/12/2026) | `sp` |
 |---|---|
@@ -101,10 +101,10 @@ python3 scripts/top_video.py tim "VN=muối dưa cải" "KR=김치 담그는 법
 python3 scripts/top_video.py tim "VN=mâm cỗ tết" --tu 2026-01-10 --den 2026-02-25
 ```
 
-- Lệnh đầu tìm rộng trong 7 ngày. Lệnh hai kiểm tra một ý: từ 8 ngày trở lên, công cụ tách riêng tuần này với quãng trước để thấy trend còn nóng không. Lệnh ba xem cùng mùa năm ngoái.
+- Lệnh đầu tìm rộng trong 3 ngày. Lệnh hai kiểm tra một ý: từ 4 ngày trở lên, công cụ tách riêng 3 ngày qua với quãng trước để thấy trend còn nóng không. Lệnh ba xem cùng mùa năm ngoái.
 - `--loai dai` (mặc định) bỏ video từ 3 phút trở xuống, `--loai shorts` chỉ lấy video từ 3 phút trở xuống. `--san-view 0` hiện cả video ít view.
 - `--dung-nuoc` bỏ video của kênh khai ở nước khác, cần nhất với từ khóa tiếng Anh.
-- Miễn phí 100 lượt tìm mỗi ngày. Mỗi từ khóa tốn 2 lượt, xem từ 8 ngày trở lên thì tốn 4. Shorts tốn một nửa.
+- Miễn phí 100 lượt tìm mỗi ngày. Mỗi từ khóa tốn 2 lượt, xem từ 4 ngày trở lên thì tốn 4. Shorts tốn một nửa.
 - File kịch bản để lâu hơn 30 ngày thì xóa các con số lấy qua API, chỉ giữ link.
 - Danh sách "mostPopular" của API từ 7/2025 chỉ còn nhạc, phim, game nên không dùng để tìm xu hướng cho các ngách khác.
 
@@ -146,13 +146,13 @@ muối dưa cải,VN,,"Tiêu đề, có dấu phẩy thì đặt trong ngoặc k
 python3 scripts/top_video.py trend du-lieu.csv
 ```
 
-Thêm `--loai shorts` nếu là Shorts. Công cụ so 7 ngày qua với 8 đến 31 ngày trước, đếm số kênh có video từ 10 nghìn view, và nếu có cột `y_tuong` thì so luôn giữa các nước. Số liệu lấy qua API thì đọc danh sách `tim ... --ngay 31` rồi tự xếp theo đúng bảng này:
+Thêm `--loai shorts` nếu là Shorts. Công cụ so 3 ngày qua với 4 đến 31 ngày trước, đếm số kênh có video từ 10 nghìn view, và nếu có cột `y_tuong` thì so luôn giữa các nước. Số liệu lấy qua API thì đọc danh sách `tim ... --ngay 31` rồi tự xếp theo đúng bảng này:
 
 | Loại | Dấu hiệu | Nên làm |
 |---|---|---|
-| Đang lên | Từ 2 kênh cùng nổ trong tuần, và ý này mới xuất hiện trong hai tuần gần đây hoặc tuần này mạnh hẳn lên | Tốt nhất. Đăng Shorts trong 3 ngày, video dài trong 1 tuần |
-| Bền | Nổ rải đều mấy tuần liền | Không gấp, nhưng đã nhiều người làm nên cần góc riêng |
-| Đang nguội | Trước đó nổ, tuần này ít kênh hẳn đi và không video nào vượt được mức cũ | Bỏ, hoặc chỉ mượn cách kể cho chủ đề khác |
+| Đang lên | Từ 2 kênh cùng nổ trong 3 ngày qua, và ý này mới xuất hiện trong tuần hoặc 3 ngày qua mạnh hẳn lên. Ý mới có trong hai tuần thì cần từ 3 kênh | Tốt nhất. Đăng Shorts trong 2 ngày, video dài trong 3 ngày |
+| Bền | Nổ rải đều mấy tuần liền, 3 ngày qua vẫn có | Không gấp, nhưng đã nhiều người làm nên cần góc riêng |
+| Đang nguội | Trước đó nổ, 3 ngày qua không còn ai, hoặc ít kênh hẳn đi và không video nào vượt được mức cũ. View cũ lớn đến mấy cũng vậy | Bỏ, hoặc chỉ mượn cách kể cho chủ đề khác |
 | Chưa rõ | Mới một kênh nổ | Tìm thêm cách gọi khác rồi xem lại |
 | Chưa thấy nổ | Không kênh nào đạt 10 nghìn view | Tìm lại không lọc, bằng vài cách gọi khác, rồi mới kết luận |
 

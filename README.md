@@ -1,11 +1,12 @@
 # Bộ skill làm video YouTube
 
-Hai skill dành cho Claude, cài và dùng độc lập, cần cái nào lấy cái đó:
+Ba skill dành cho Claude, cài và dùng độc lập, cần cái nào lấy cái đó:
 
 | Skill | Dùng để |
 |---|---|
 | [kich-ban-youtube-viral](#skill-1-viết-kịch-bản-dựa-trên-video-top-view) | Tìm trend và viết kịch bản |
 | [free-music-finder](#skill-2-tìm-nhạc-nền-và-hiệu-ứng-miễn-phí) | Tìm nhạc nền và hiệu ứng âm thanh miễn phí, dùng được cho video kiếm tiền |
+| [do-kenh-youtube](#skill-3-đo-kênh-và-tìm-khâu-yếu) | Đo số liệu một video hoặc cả kênh của bạn, chỉ ra khâu yếu và việc nên làm |
 
 ## Skill 1: Viết kịch bản dựa trên video top view
 
@@ -27,7 +28,7 @@ Một file kịch bản gồm:
 
 ## Cài đặt
 
-Các lệnh dưới đây cài skill viết kịch bản. Skill tìm nhạc có [lệnh cài riêng](#cài-skill-tìm-nhạc).
+Các lệnh dưới đây cài skill viết kịch bản. Skill tìm nhạc có [lệnh cài riêng](#cài-skill-tìm-nhạc), skill đo kênh [cũng vậy](#cài-skill-đo-kênh).
 
 ### Claude Code
 
@@ -242,6 +243,55 @@ Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `free-music
 - Hiệu ứng chỉ tìm được khoảng 10 từ khóa mới mỗi ngày. Nhạc nền không bị giới hạn này.
 - Mở trang nghe thử bằng trình duyệt thật, vì khung xem trong ứng dụng Claude chặn âm thanh.
 
+## Skill 3: Đo kênh và tìm khâu yếu
+
+Claude đọc số liệu từ YouTube Studio của bạn, tính xem người xem rơi ở khâu nào, rồi đề xuất tối đa ba việc nên làm, kèm ngày đo lại. Đo được một video hoặc cả kênh, video dài hoặc Shorts.
+
+- **Có sai số:** video 200 lượt hiển thị, CTR 1,5% nghĩa là 3 người bấm, CTR thật có thể từ 0,5% đến 4,3%. Số còn ít thì Claude nói là chưa kết luận được.
+- **Chỉ ra đúng chỗ:** giây nào mất nhiều người, lúc đó đang chiếu cảnh gì, nếu bạn có danh sách chương.
+- **Tách theo nước:** Shorts bị vuốt qua nhiều có khi do được đẩy cho một nước ít hợp, không phải do cảnh mở đầu dở.
+- **Có nhật ký:** lần sau đo lại để biết thay đổi trước có tác dụng không.
+
+### Cài skill đo kênh
+
+Đã tải repo về bằng lệnh `git clone` ở trên thì chạy tiếp:
+
+```bash
+mkdir -p ~/.claude/skills && cp -R Youtube_senarios/do-kenh-youtube ~/.claude/skills/
+```
+
+**Cập nhật lên bản mới** (xóa bản cũ trên máy):
+
+```bash
+git -C Youtube_senarios pull && rm -rf ~/.claude/skills/do-kenh-youtube && cp -R Youtube_senarios/do-kenh-youtube ~/.claude/skills/
+```
+
+Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `do-kenh-youtube` rồi tải lên như các skill kia. Skill cần Python 3.9 trở lên, không phải cài thêm thư viện.
+
+### Đưa số liệu cho Claude
+
+| Cách | Bạn cần làm |
+|---|---|
+| **Claude tự đọc Studio** | Dùng Claude có trình duyệt và tự đăng nhập YouTube Studio trong đó. Một tài khoản có nhiều kênh thì nói rõ đo kênh nào |
+| **File xuất** | Trong Studio, mở Advanced mode, chọn Breakdown là Content, khoảng ngày Lifetime, rồi xuất CSV và gửi file |
+| **Ảnh chụp hoặc gõ số** | Gửi ảnh trang số liệu, hoặc gõ vài con số bạn có |
+
+### Nhắn thử đo kênh
+
+| Bạn muốn | Nhắn thử |
+|---|---|
+| Đo cả kênh | Đo kênh của tôi, xem khâu nào đang yếu |
+| Đo một video | Video này sao rồi, nên cải thiện gì? (dán link) |
+| Xem thay đổi có tác dụng không | Tôi đổi thumbnail hôm thứ Hai, có ăn thua không? |
+| Hỏi nhanh | CTR 2% trên 300 lượt hiển thị có thấp không? |
+
+### Cần biết khi đo kênh
+
+- Claude chỉ đọc Studio. Đổi tiêu đề, thumbnail hay đăng video đều phải chờ bạn bảo.
+- Số liệu lưu trong thư mục `so-lieu` ở dự án của bạn. Đừng đưa thư mục đó lên repo công khai.
+- Studio chốt số chậm khoảng hai ngày. Nên đợi video được một tuần rồi hãy kết luận.
+- Phần đọc Studio đã chạy trên một kênh thật chủ yếu làm Shorts, giao diện tiếng Anh. Phần nhận file xuất mới thử với dữ liệu giả lập.
+
 ## Trong repo có gì
 
 ### kich-ban-youtube-viral
@@ -265,5 +315,16 @@ Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `free-music
 | [SKILL.md](free-music-finder/SKILL.md) | Quy trình Claude làm theo |
 | [licenses.md](free-music-finder/references/licenses.md) | Giấy phép từng nguồn nhạc, cách xử lý khi bị claim |
 | [music_finder.py](free-music-finder/scripts/music_finder.py) | Tìm, tạo trang nghe thử, tải và soạn credit |
+
+### do-kenh-youtube
+
+| File | Nội dung |
+|---|---|
+| [SKILL.md](do-kenh-youtube/SKILL.md) | Quy trình Claude làm theo |
+| [lay-so-lieu.md](do-kenh-youtube/references/lay-so-lieu.md) | Cách lấy số từ Studio, file xuất, ảnh chụp |
+| [chi-so.md](do-kenh-youtube/references/chi-so.md) | Nghĩa từng chỉ số, bao nhiêu số thì đủ kết luận |
+| [chien-luoc.md](do-kenh-youtube/references/chien-luoc.md) | Từ khâu yếu tới việc cần làm |
+| [do_kenh.py](do-kenh-youtube/scripts/do_kenh.py) | Tính cả kênh, từng video, giữ chân, so hai lần đo |
+| [doc_studio.js](do-kenh-youtube/scripts/doc_studio.js) | Đọc bảng số trên trang Studio đang mở |
 
 Số liệu và quy định YouTube trong skill được kiểm tra tháng 12/2026 và có thể thay đổi.

@@ -1,7 +1,7 @@
 ---
 name: kich-ban-youtube-viral
 description: >-
-  Viết kịch bản YouTube (video dài và Shorts) dễ viral, dễ lên xu hướng, dựa trên số liệu video top view thật ở Việt Nam và nước ngoài. Tìm video đang nổ trong ngách, giải mã vì sao nhiều view, đối chiếu Việt với ngoại để tìm ý tưởng nước ngoài đã nổ mà Việt Nam chưa ai làm, rồi giao tiêu đề, thumbnail và kịch bản quay được ngay. Làm được theo khu vực: một nước (Hàn, Nhật, Mỹ), một nhóm nước (Đông Nam Á) hay một vùng miền Việt Nam. Dùng mỗi khi người dùng muốn viết hoặc sửa kịch bản, hook, tiêu đề, ý tưởng cho YouTube hay Shorts; muốn video viral, trending, triệu view, lên đề xuất; hỏi tuần này ở Việt Nam hay ở nước nào đó đang trend gì, trend này còn kịp làm không; muốn phân tích top view hay kênh đối thủ để làm theo; muốn Việt hóa video nước ngoài; kể cả khi chỉ nói "làm video về...", "content YouTube", "YouTube script", "viral video idea". Không dùng để dựng, cắt ghép video, thiết kế ảnh hay đọc số liệu nội bộ của kênh.
+  Viết kịch bản YouTube (video dài và Shorts) dễ viral, dễ lên xu hướng, dựa trên số liệu video top view thật ở Việt Nam và nước ngoài. Tìm video đang nổ trong ngách, giải mã vì sao nhiều view, đối chiếu Việt với ngoại để tìm ý tưởng nước ngoài đã nổ mà Việt Nam chưa ai làm, rồi giao tiêu đề, thumbnail và kịch bản quay được ngay. Làm được theo khu vực: một nước (Hàn, Nhật, Mỹ), một nhóm nước (Đông Nam Á) hay một vùng miền Việt Nam. Dùng mỗi khi người dùng muốn viết hoặc sửa kịch bản, hook, tiêu đề, ý tưởng cho YouTube hay Shorts; muốn video viral, trending, triệu view, lên đề xuất; hỏi tuần này ở Việt Nam hay ở nước nào đó đang trend gì, trend này còn kịp làm không; hỏi đăng giờ nào, cài kênh sao để có view ngoại; muốn phân tích top view hay kênh đối thủ để làm theo; muốn Việt hóa video nước ngoài; kể cả khi chỉ nói "làm video về...", "content YouTube", "YouTube script", "viral video idea". Không dùng để dựng, cắt ghép video, thiết kế ảnh hay đọc số liệu nội bộ của kênh.
 compatibility: Cần Python 3.8 trở lên để chạy công cụ trong scripts. Tốt nhất khi có công cụ trình duyệt hoặc khóa YouTube API (miễn phí).
 ---
 
@@ -111,7 +111,15 @@ Sau đó đọc lại từ đầu với tư cách người xem khó tính. Cuố
 
 ### 9. Giao
 
-Lưu file `kich-ban-<ten-ngan>.md` ở chỗ người dùng mở được. Trong khung chat chỉ nêu: ý tưởng đã chọn và bằng chứng mạnh nhất, hạn nên đăng, ba tiêu đề, câu mở đầu, những chỗ người dùng phải tự bổ sung. Không dán lại cả kịch bản. Người dùng cần bản chỉ có lời để thu âm hay đưa vào giọng máy thì chạy thêm `--loi-doc loi-doc.txt`.
+Điền phần Khi đăng theo `references/dang-video.md`: giờ đăng cụ thể theo giờ Việt Nam, và nếu người dùng muốn có người xem ở nước khác thì thêm tiêu đề, mô tả bản dịch và các mục cần chọn khi tải lên. Giờ đăng lấy từ công cụ, tính theo nước của người xem:
+
+```bash
+python3 scripts/gio_dang.py VN
+```
+
+Thêm `--xong` (lúc video sẵn sàng) và `--han` (hạn đăng ở bước 2) để công cụ chỉ chọn khung còn kịp trend.
+
+Lưu file `kich-ban-<ten-ngan>.md` ở chỗ người dùng mở được. Trong khung chat chỉ nêu: ý tưởng đã chọn và bằng chứng mạnh nhất, giờ đăng và hạn cuối, ba tiêu đề, câu mở đầu, những chỗ người dùng phải tự bổ sung. Không dán lại cả kịch bản. Người dùng cần bản chỉ có lời để thu âm hay đưa vào giọng máy thì chạy thêm `--loi-doc loi-doc.txt`.
 
 ## Mẫu file giao
 
@@ -137,7 +145,7 @@ Kèm vài dòng đối chiếu Việt với ngoại, từ khóa đã tìm, ngày
 Lời đọc.
 
 ## Khi đăng
-Mô tả, chương, bình luận ghim, ý Shorts cắt ra, video nên làm tiếp.
+Giờ đăng theo giờ Việt Nam và hạn cuối, mô tả, chương, bình luận ghim, ý Shorts cắt ra, video nên làm tiếp. Có nhắm khán giả ngoại thì thêm các dòng ở mục 7 của `references/dang-video.md`.
 
 ## Nguồn và việc cần làm trước khi quay
 Nguồn của từng số liệu, chỗ cần điền, hình cần chuẩn bị và quyền sử dụng.
@@ -163,6 +171,8 @@ Trong phần Kịch bản, công cụ đo hiểu các quy ước sau:
 Hỏi theo khu vực ("tuần này ở Hàn Quốc đang trend gì?") thì làm y như vậy với khu vực đó, thêm cột **Nổ ở đâu** và nghĩa tiếng Việt của tiêu đề gốc. Ý đang nguội thì không đưa vào bảng, chỉ nhắc tên ở dưới để người dùng khỏi mất công. Cuối cùng mời họ chọn một ý để viết kịch bản.
 
 **"Trend này còn kịp làm không?"** Xem đúng từ khóa đó trong 3 ngày qua và bốn tuần trước đó, xếp loại, rồi trả lời loại, hạn đăng và bằng chứng.
+
+**"Đăng giờ nào?", "cài kênh sao để có view ngoại?"** Đọc `references/dang-video.md`. Hỏi giờ thì trả lời một giờ cụ thể theo giờ Việt Nam kèm giờ ở nước người xem, và nói thật rằng giờ đăng chỉ giúp lúc đầu. Hỏi cài kênh thì nêu nên giữ một kênh hay tách, rồi các bước theo thứ tự ở mục 4, chỉ những bước họ chưa làm. Chưa biết nhắm nước nào thì lấy Mỹ và ghi rõ đó là giả định.
 
 **Theo dõi một nhóm kênh:** mở trang từng kênh, chạy đoạn C của `scripts/doc_trang.js`, báo video nào đang vượt mức thường ngày mấy lần và học được gì.
 

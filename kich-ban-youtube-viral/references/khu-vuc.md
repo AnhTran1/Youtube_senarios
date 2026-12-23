@@ -131,7 +131,7 @@ Cột Trung là từ Huế trở vào, còn Thanh Hóa, Nghệ An, Hà Tĩnh g�
 - **Lồng tiếng tự động không thay được việc này:** từ tiếng Việt, YouTube chỉ tự lồng sang tiếng Anh ([bảng ngôn ngữ](https://support.google.com/youtube/answer/15569972?hl=en)). Tiếng khác thì tự thu rồi [tải bản âm thanh lên](https://support.google.com/youtube/answer/13338784?hl=vi). Nên dịch cả tiêu đề và mô tả, vì YouTube dùng bản dịch đó khi người ta tìm bằng tiếng của họ.
 - **Đổi những thứ quen thuộc:** đơn vị đo (Mỹ dùng inch, pound, độ F), tiền, tên cửa hàng, món ăn. Thứ chỉ Việt Nam có thì giải thích bằng một câu ngay lần đầu nhắc tới.
 - **Mùa và lễ theo nước của người xem.** YouTube cũng khuyên nghĩ tới nước họ sống và các dịp lễ lớn ở đó ([nguồn](https://support.google.com/youtube/answer/11914225?hl=en)). Tra ngày lễ của đúng năm đang làm: Tết Nguyên đán, Ramadan, Diwali đổi ngày mỗi năm, và nửa nam bán cầu ngược mùa.
-- **Giờ đăng không đáng lo.** YouTube nói chưa thấy giờ đăng ảnh hưởng tới lượng xem lâu dài ([nguồn](https://support.google.com/youtube/answer/16533387?hl=en)). Chỉ cần tính giờ khi công chiếu hay phát trực tiếp.
+- **Giờ đăng, cài kênh, một kênh hay tách kênh:** đọc `dang-video.md`. Đổi sang giờ Việt Nam bằng `python3 scripts/gio_dang.py US`, đừng tự nhẩm múi giờ.
 - **Đo thời lượng:** tiếng Anh dùng `--ngon-ngu en`. Tiếng khác có dấu cách (Hàn, Indonesia, Tây Ban Nha) thì đọc to một đoạn, bấm giờ, rồi thêm `--toc-do` là số từ mỗi phút. Tiếng Nhật, Trung, Thái viết liền nên `do_kich_ban.py` không đo được: đọc to cả bài rồi bấm giờ.
 
 ## 8. Giao kết quả

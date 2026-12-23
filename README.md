@@ -21,7 +21,8 @@ Một file kịch bản gồm:
 - Trend đang lên, bền hay đang nguội, và nên đăng trước ngày nào
 - Tiêu đề và thumbnail: 3 phương án cho video dài; Shorts thì chọn 1 tiêu đề và khung hình đầu
 - Lời đọc, gợi ý hình ảnh, mốc thời gian từng phần
-- Bình luận ghim, mô tả, nguồn của các số liệu
+- Giờ đăng cụ thể theo giờ Việt Nam, bình luận ghim, mô tả, nguồn của các số liệu
+- Tiêu đề và mô tả bản dịch, nếu bạn muốn có người xem ở nước khác
 - Các ý tưởng khác để làm sau
 
 ## Cài đặt
@@ -70,6 +71,8 @@ Cứ nhắn bình thường, Claude sẽ tự dùng skill. Trong Claude Code có
 | Ý tưởng | Tìm 5 ý tưởng đang nổ ở nước ngoài mà Việt Nam ít người làm, ngách nuôi mèo |
 | Theo dõi đối thủ | Tuần này 5 kênh này có video nào vượt trội: (dán link kênh) |
 | Tiêu đề | Viết 3 tiêu đề và thumbnail cho video về cà phê vỉa hè |
+| Giờ đăng | Video dài cho người Mỹ xem, tối mai 8 giờ dựng xong thì nên đăng lúc nào? |
+| Cài kênh cho view ngoại | Kênh mình nấu ăn, nói tiếng Việt, cài đặt sao để có thêm người nước ngoài xem? |
 | Sửa kịch bản | Sửa 30 giây đầu của kịch bản này cho cuốn hơn: (dán kịch bản) |
 
 Kết quả sát hơn nếu bạn cho biết thêm: chủ đề, video dài hay Shorts, thời lượng, lộ mặt hay lồng tiếng, và link kênh của bạn. Không ghi gì thêm thì mặc định là video dài 8 đến 10 phút, chọn ý từ video đăng trong 3 ngày qua. Trend nổ từ tuần trước bị xếp là đang nguội dù nhiều view. Muốn khoảng khác thì nói thẳng, ví dụ "hôm nay" hoặc "30 ngày".
@@ -79,6 +82,13 @@ Kết quả sát hơn nếu bạn cho biết thêm: chủ đề, video dài hay 
 - Nói "trend Hàn Quốc" thì Claude tìm ý ở Hàn rồi viết tiếng Việt cho người Việt xem. Muốn viết cho người ở nước khác xem thì nói rõ, ví dụ "viết tiếng Anh cho người Mỹ xem".
 - Nêu vùng miền Việt Nam thì Claude tìm các kênh của vùng đó, dùng đúng từ địa phương, món ăn và mùa ở đó.
 - YouTube không công khai view đến từ nước nào. Claude dựa vào tiếng nói trong video và nước mà kênh tự khai, nên kết quả là "video tiếng Hàn đang nổ", không phải "người Hàn đang xem gì".
+
+### Khi bạn muốn có view ngoại
+
+- **Giờ đăng:** Claude tính sẵn theo giờ Việt Nam. Khung giờ của Mỹ hay rơi vào nửa đêm, bạn tải lên trước rồi dùng nút **Lên lịch**. YouTube [chưa thấy giờ đăng ảnh hưởng tới lượng xem lâu dài](https://support.google.com/youtube/answer/141805?hl=en), nên kịp trend quan trọng hơn đúng giờ.
+- **Quốc gia của kênh:** cứ để đúng nơi bạn sống. YouTube nói [không dùng cài đặt vị trí để đề xuất video](https://support.google.com/youtube/answer/141805?hl=en), nên đổi sang Mỹ không kéo thêm người Mỹ.
+- **Việc đáng làm:** dịch tiêu đề và mô tả, thêm phụ đề, thêm bản âm thanh tiếng Anh cho cùng một video. Các bước nằm trong [dang-video.md](kich-ban-youtube-viral/references/dang-video.md).
+- Bạn tự bấm trong YouTube Studio. Đừng gửi giấy tờ tùy thân, mật khẩu hay thông tin thuế vào khung chat.
 
 ### Trước khi quay
 
@@ -152,6 +162,16 @@ muối dưa cải,VN,"Tiêu đề video",Tên kênh,1.2M,8.58K,3 ngày trước,
 ```
 
 Cần ít nhất 5 video trên 10 nghìn view cho mỗi nước thì `tinh` mới chấm điểm.
+
+### Chọn giờ đăng
+
+Đổi khung giờ nên đăng ở nước của người xem sang giờ Việt Nam, có tính giờ mùa hè. Nước đầu tiên là nước chính:
+
+```bash
+python3 scripts/gio_dang.py US GB --xong "2026-12-25 20:00" --han 2026-12-27
+```
+
+`--xong` là lúc dựng xong, `--han` là ngày cuối nên đăng, cả hai theo giờ Việt Nam và bỏ trống được. Thêm `--loai shorts` cho Shorts. Đây là mốc khởi đầu cho kênh mới. Kênh đã có người xem thì theo báo cáo [Thời điểm khán giả xem YouTube](https://support.google.com/youtube/answer/9314416?hl=vi) của chính kênh.
 
 ### Đo thời lượng kịch bản
 
@@ -232,8 +252,10 @@ Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `free-music
 | [ky-thuat-viet.md](kich-ban-youtube-viral/references/ky-thuat-viet.md) | Cách viết mở đầu, giữ nhịp, công thức Shorts |
 | [lay-du-lieu.md](kich-ban-youtube-viral/references/lay-du-lieu.md) | Cách lấy và đọc số liệu top view |
 | [khu-vuc.md](kich-ban-youtube-viral/references/khu-vuc.md) | Làm theo nước, nhóm nước, vùng miền Việt Nam |
+| [dang-video.md](kich-ban-youtube-viral/references/dang-video.md) | Chọn giờ đăng, cài kênh để có view ngoại |
 | [top_video.py](kich-ban-youtube-viral/scripts/top_video.py) | Liệt kê video theo nước, xếp loại trend, chấm điểm |
 | [doc_trang.js](kich-ban-youtube-viral/scripts/doc_trang.js) | Đọc số liệu trên trang YouTube đang mở |
+| [gio_dang.py](kich-ban-youtube-viral/scripts/gio_dang.py) | Đổi giờ đăng sang giờ Việt Nam |
 | [do_kich_ban.py](kich-ban-youtube-viral/scripts/do_kich_ban.py) | Đo thời lượng, soát kịch bản |
 
 ### free-music-finder

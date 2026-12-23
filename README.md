@@ -1,12 +1,13 @@
 # Bộ skill làm video YouTube
 
-Ba skill dành cho Claude, cài và dùng độc lập, cần cái nào lấy cái đó:
+Bốn skill dành cho Claude, cài và dùng độc lập, cần cái nào lấy cái đó. Cài đủ thì đi được từ ý tưởng, kịch bản, giọng đọc, nhạc tới đo kết quả sau khi đăng.
 
 | Skill | Dùng để |
 |---|---|
 | [kich-ban-youtube-viral](#skill-1-viết-kịch-bản-dựa-trên-video-top-view) | Tìm trend và viết kịch bản |
 | [free-music-finder](#skill-2-tìm-nhạc-nền-và-hiệu-ứng-miễn-phí) | Tìm nhạc nền và hiệu ứng âm thanh miễn phí, dùng được cho video kiếm tiền |
 | [do-kenh-youtube](#skill-3-đo-kênh-và-tìm-khâu-yếu) | Đo số liệu một video hoặc cả kênh của bạn, chỉ ra khâu yếu và việc nên làm |
+| [direct-story-audio](#skill-4-lồng-tiếng-và-dựng-âm-thanh) | Lồng tiếng: ghép giọng đọc, canh khoảng nghỉ, trộn nhạc và hiệu ứng, ghép vào video |
 
 ## Skill 1: Viết kịch bản dựa trên video top view
 
@@ -28,7 +29,7 @@ Một file kịch bản gồm:
 
 ## Cài đặt
 
-Các lệnh dưới đây cài skill viết kịch bản. Skill tìm nhạc có [lệnh cài riêng](#cài-skill-tìm-nhạc), skill đo kênh [cũng vậy](#cài-skill-đo-kênh).
+Các lệnh dưới đây cài skill viết kịch bản. Skill tìm nhạc có [lệnh cài riêng](#cài-skill-tìm-nhạc), skill đo kênh [cũng vậy](#cài-skill-đo-kênh), skill lồng tiếng [cũng thế](#cài-skill-lồng-tiếng).
 
 ### Claude Code
 
@@ -292,6 +293,55 @@ Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `do-kenh-yo
 - Studio chốt số chậm khoảng hai ngày. Nên đợi video được một tuần rồi hãy kết luận.
 - Phần đọc Studio đã chạy trên một kênh thật chủ yếu làm Shorts, giao diện tiếng Anh. Phần nhận file xuất mới thử với dữ liệu giả lập.
 
+## Skill 4: Lồng tiếng và dựng âm thanh
+
+Bạn đưa kịch bản, Claude tách thành từng cụm lời, canh khoảng nghỉ theo video dài hoặc Shorts, ghép các file giọng, trộn với nhạc và hiệu ứng, rồi ghép vào video. Đọc được ngay kịch bản do skill 1 viết.
+
+- **Giọng tiếng Việt:** có bảng so sánh tự thu, ElevenLabs, Google và các dịch vụ trong nước, ghi rõ giọng nào được dùng cho video kiếm tiền
+- **Nghe rõ lời:** nhạc tự nhỏ đi khi có lời, nhô lên ở quãng trống, tắt hẳn ở chỗ bạn muốn im
+- **Hai bản để chọn:** cắt cùng một đoạn, chỉnh cho to bằng nhau để bạn nghe và chọn
+- **Nhớ góp ý:** bạn chê "nhạc lấn lời" một lần, lần sau Claude tránh
+
+### Cài skill lồng tiếng
+
+Đã tải repo về bằng lệnh `git clone` ở trên thì chạy tiếp:
+
+```bash
+mkdir -p ~/.claude/skills && cp -R Youtube_senarios/direct-story-audio ~/.claude/skills/
+```
+
+**Cập nhật lên bản mới** (xóa bản cũ trên máy, sổ góp ý vẫn còn):
+
+```bash
+git -C Youtube_senarios pull && rm -rf ~/.claude/skills/direct-story-audio && cp -R Youtube_senarios/direct-story-audio ~/.claude/skills/
+```
+
+Skill cần Python 3.9 trở lên và ffmpeg. Máy Mac có Homebrew thì cài ffmpeg bằng lệnh:
+
+```bash
+brew install ffmpeg
+```
+
+Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `direct-story-audio` rồi tải lên như các skill kia.
+
+### Nhắn thử lồng tiếng
+
+| Bạn muốn | Nhắn thử |
+|---|---|
+| Canh giờ trước khi thu | Đọc nháp kịch bản này xem có vừa 35 giây không |
+| Ghép giọng đã thu | Mình thu xong từng câu rồi, ghép lại và trộn với bài nhạc này |
+| Ghép vào video | Lồng tiếng vào video này, giữ tiếng dao cắt bánh |
+| Sửa bản có sẵn | Nhạc lấn lời quá, làm hai bản cho mình chọn |
+| Chọn giọng | Kênh mình kiếm tiền, nên dùng giọng AI tiếng Việt nào? |
+
+### Cần biết khi lồng tiếng
+
+- Claude không nghe được. Claude đo độ lớn, thời lượng, khoảng lặng; bạn là người nghe và chốt.
+- Giọng đọc nháp của máy Mac chỉ để canh giờ, giấy phép không cho dùng trong video đăng lên.
+- Skill không nhái giọng người khác khi chưa có sự đồng ý của họ.
+- Góp ý được lưu ở `~/.story-audio/feedback.json` trên máy bạn. Dùng Claude trên web thì cuối buổi Claude gửi bạn file đó để giữ.
+- Mới thử với giọng máy và nhạc tự tạo, chưa thử trên một video thật đã đăng.
+
 ## Trong repo có gì
 
 ### kich-ban-youtube-viral
@@ -326,5 +376,14 @@ Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `do-kenh-yo
 | [chien-luoc.md](do-kenh-youtube/references/chien-luoc.md) | Từ khâu yếu tới việc cần làm |
 | [do_kenh.py](do-kenh-youtube/scripts/do_kenh.py) | Tính cả kênh, từng video, giữ chân, so hai lần đo |
 | [doc_studio.js](do-kenh-youtube/scripts/doc_studio.js) | Đọc bảng số trên trang Studio đang mở |
+
+### direct-story-audio
+
+| File | Nội dung |
+|---|---|
+| [SKILL.md](direct-story-audio/SKILL.md) | Quy trình Claude làm theo |
+| [giong-doc.md](direct-story-audio/references/giong-doc.md) | Chọn giọng tiếng Việt, tự thu bằng điện thoại, quy định về giọng AI |
+| [feedback.md](direct-story-audio/references/feedback.md) | Cách ghi và dùng lại góp ý của bạn |
+| [am_thanh.py](direct-story-audio/scripts/am_thanh.py) | Tách lời, ghép giọng, trộn, đo, so hai bản |
 
 Số liệu và quy định YouTube trong skill được kiểm tra tháng 12/2026 và có thể thay đổi.

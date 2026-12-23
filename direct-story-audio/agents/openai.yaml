@@ -1,0 +1,14 @@
+interface:
+  display_name: Story Audio Director
+  short_description: Chỉnh giọng kể, nhạc và hiệu ứng theo phản hồi của bạn
+  default_prompt: Dùng $direct-story-audio để dựng âm thanh cho video này và áp dụng
+    các góp ý đã lưu.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

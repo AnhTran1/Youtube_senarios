@@ -172,4 +172,4 @@ Chỉ cần tiêu đề, hook hay phân tích đối thủ thì làm đúng ph�
 
 - Hình, tiếng hay nhạc tạo bằng AI mà trông như thật thì người đăng phải chọn "Yes" ở mục "AI use" lúc tải lên. YouTube nói việc khai báo không làm giảm lượt phân phối hay quyền kiếm tiền. Nhắc điều này trong phần Khi đăng nếu kịch bản gợi ý dùng AI.
 - Không bịa lời hay việc làm của người có thật, không dựng tin giả để gây sốc. Kể án mạng, tai nạn, bệnh tật thì tôn trọng nạn nhân.
-- Nhạc, phim, ảnh của người khác cần có quyền sử dụng.
+- Nhạc, phim, ảnh của người khác cần có quyền sử dụng. Người dùng hỏi nhạc nền hay hiệu ứng cho kịch bản mà máy có skill `free-music-finder` thì dùng skill đó, tìm theo các dòng "Âm thanh" trong kịch bản.

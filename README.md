@@ -1,6 +1,15 @@
-# Skill viết kịch bản YouTube dựa trên video top view
+# Bộ skill làm video YouTube
 
-Skill dành cho Claude. Bạn đưa chủ đề, Claude tìm các video đang lên trong 3 ngày gần nhất ở Việt Nam và nước ngoài, hoặc ở đúng khu vực bạn chọn, phân tích vì sao chúng nổ, rồi viết kịch bản video dài hoặc Shorts để bạn quay.
+Hai skill dành cho Claude, cài và dùng độc lập, cần cái nào lấy cái đó:
+
+| Skill | Dùng để |
+|---|---|
+| [kich-ban-youtube-viral](#skill-1-viết-kịch-bản-dựa-trên-video-top-view) | Tìm trend và viết kịch bản |
+| [free-music-finder](#skill-2-tìm-nhạc-nền-và-hiệu-ứng-miễn-phí) | Tìm nhạc nền và hiệu ứng âm thanh miễn phí, dùng được cho video kiếm tiền |
+
+## Skill 1: Viết kịch bản dựa trên video top view
+
+Bạn đưa chủ đề, Claude tìm các video đang lên trong 3 ngày gần nhất ở Việt Nam và nước ngoài, hoặc ở đúng khu vực bạn chọn, phân tích vì sao chúng nổ, rồi viết kịch bản video dài hoặc Shorts để bạn quay.
 
 Skill giúp tăng cơ hội, không bảo đảm video sẽ viral.
 
@@ -16,6 +25,8 @@ Một file kịch bản gồm:
 - Các ý tưởng khác để làm sau
 
 ## Cài đặt
+
+Các lệnh dưới đây cài skill viết kịch bản. Skill tìm nhạc có [lệnh cài riêng](#cài-skill-tìm-nhạc).
 
 ### Claude Code
 
@@ -171,7 +182,49 @@ Cắt bánh chưng bằng dao. Dính.
 [ĐIỀN 10s: kể lần bạn cắt bánh bị dính]
 ```
 
+## Skill 2: Tìm nhạc nền và hiệu ứng miễn phí
+
+Bạn tả video, Claude chọn thể loại và tạo trang nghe thử. Bạn tích bài ưng ý, Claude kiểm tra lại giấy phép ở trang gốc rồi tải về, kèm credit để dán vào mô tả video.
+
+- **Nhạc nền:** hơn 1.900 bài, 25 thể loại như epic, love, buồn, vui, kinh dị, chill, trinh thám, cinematic
+- **Hiệu ứng:** whoosh, vỗ tay, tiếng bước chân, mưa, boom... từ Freesound
+- **Giấy phép:** chỉ lấy CC0 và CC BY, là hai loại cho dùng thương mại
+
+### Cài skill tìm nhạc
+
+Đã tải repo về bằng lệnh `git clone` ở trên thì chạy tiếp:
+
+```bash
+mkdir -p ~/.claude/skills && cp -R Youtube_senarios/free-music-finder ~/.claude/skills/
+```
+
+**Cập nhật lên bản mới** (xóa bản cũ trên máy):
+
+```bash
+git -C Youtube_senarios pull && rm -rf ~/.claude/skills/free-music-finder && cp -R Youtube_senarios/free-music-finder ~/.claude/skills/
+```
+
+Dùng Claude trên web hoặc máy tính thì nén riêng thư mục `free-music-finder` rồi tải lên như skill kia. Skill cần Python 3.9 trở lên và cần mạng để tìm nhạc.
+
+### Nhắn thử
+
+| Bạn muốn | Nhắn thử |
+|---|---|
+| Nhạc nền | Tìm nhạc epic không lời cho video du lịch 3 phút |
+| Nhạc và hiệu ứng | Phim ngắn trinh thám 10 giây thì dùng nhạc và hiệu ứng gì? |
+| Nhạc cho kịch bản có sẵn | Tìm nhạc cho kịch bản này: (dán kịch bản) |
+| Hỏi giấy phép | Nhạc trên Pixabay có dùng cho video kiếm tiền được không? |
+
+### Cần biết
+
+- Bài ghi CC BY **phải ghi credit** trong mô tả video, tức là ghi tên tác giả và nguồn nhạc. Skill soạn sẵn trong `CREDITS.txt`.
+- Có giấy phép thì vẫn có thể bị YouTube quét nhầm. Giữ file `licenses.csv` để khiếu nại.
+- Hiệu ứng chỉ tìm được khoảng 10 từ khóa mới mỗi ngày. Nhạc nền không bị giới hạn này.
+- Mở trang nghe thử bằng trình duyệt thật, vì khung xem trong ứng dụng Claude chặn âm thanh.
+
 ## Trong repo có gì
+
+### kich-ban-youtube-viral
 
 | File | Nội dung |
 |---|---|
@@ -182,5 +235,13 @@ Cắt bánh chưng bằng dao. Dính.
 | [top_video.py](kich-ban-youtube-viral/scripts/top_video.py) | Liệt kê video theo nước, xếp loại trend, chấm điểm |
 | [doc_trang.js](kich-ban-youtube-viral/scripts/doc_trang.js) | Đọc số liệu trên trang YouTube đang mở |
 | [do_kich_ban.py](kich-ban-youtube-viral/scripts/do_kich_ban.py) | Đo thời lượng, soát kịch bản |
+
+### free-music-finder
+
+| File | Nội dung |
+|---|---|
+| [SKILL.md](free-music-finder/SKILL.md) | Quy trình Claude làm theo |
+| [licenses.md](free-music-finder/references/licenses.md) | Giấy phép từng nguồn nhạc, cách xử lý khi bị claim |
+| [music_finder.py](free-music-finder/scripts/music_finder.py) | Tìm, tạo trang nghe thử, tải và soạn credit |
 
 Số liệu và quy định YouTube trong skill được kiểm tra tháng 12/2026 và có thể thay đổi.
